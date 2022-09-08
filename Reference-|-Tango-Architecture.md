@@ -62,14 +62,18 @@ sequenceDiagram
     end
 
     alt AutoNN Fail
-        break When AutoNN fails
-           ANN->>PM: aborted(from="autonn")
-        end
+        rect rgba(255, 0, 0, 0.3)
+          break When AutoNN fails
+             ANN->>PM: aborted(from="autonn")
+          end
         Note right of PM: Workflow Fails at AutoNN
+        end
 
     else AutoNN Success
-        ANN->>PM: completed(from="autonn")
-        deactivate ANN
+        rect rgba(0, 255, 0, 0.3)
+          ANN->>PM: completed(from="autonn")
+          deactivate ANN
+        end
 
         Note over PM, CG: Start Code Gen
         PM->>CG: start_code_gen(user_id, prj_id, hb_period=1)  
@@ -80,13 +84,17 @@ sequenceDiagram
         end
    
         alt Code Gen Fail
-            break When Code Gen fails
-              CG->>PM: aborted(from="code_gen")
-              Note right of PM: Workflow Fails at Code Gen
+            rect rgba(255, 0, 0, 0.3)
+              break When Code Gen fails
+                CG->>PM: aborted(from="code_gen")
+                Note right of PM: Workflow Fails at Code Gen
+              end
             end
         else Code Gen Success
-            CG->>PM: completed(from="code_gen")
-            deactivate CG
+            rect rgba(0, 255, 0, 0.3)
+              CG->>PM: completed(from="code_gen")
+              deactivate CG
+            end
 
             Note over PM, GD: Start Deployment
             PM->>GD: start_deployment(user_id, proj_id, hb_period=1)
@@ -97,13 +105,17 @@ sequenceDiagram
             end
             
               alt Deployment Fail
-                break When Deployment Fails
-                  GD->>PM: aborted(from="deployment") 
-                  Note right of PM: Workflow Fails at Deployment
-                 end 
+                rect rgba(255, 0, 0, 0.3)
+                  break When Deployment Fails
+                    GD->>PM: aborted(from="deployment") 
+                    Note right of PM: Workflow Fails at Deployment
+                   end 
+                end
               else Deployment Success
-                GD->>PM: completed(from="deployment")  
-                deactivate GD
+                rect rgba(0, 255, 0, 0.3)
+                  GD->>PM: completed(from="deployment")  
+                  deactivate GD
+                end
               end              
               Note right of PM: Complete Workflow
         end 
