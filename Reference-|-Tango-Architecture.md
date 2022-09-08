@@ -31,14 +31,15 @@ sequenceDiagram
        Note right of LB: User defined Dataset labelling
        deactivate LB
     end
-    opt Project Setting
-      activate PM
-      loop
-         PM->>PM: Dataset Selection
-         PM->>PM: Deploy Target Selection
-      end
-      deactivate PM
+
+    activate PM
+    Note right of PM: Project Setting
+    loop
+      PM->>PM: Dataset Selection
+      PM->>PM: Deploy Target Selection
     end
+      deactivate PM
+   
 
     Note over PM, ANN: Start AutoNN
     PM->>ANN: start_autonn(user_id, prj_id, hb_period=1)  
