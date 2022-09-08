@@ -11,7 +11,7 @@ sequenceDiagram
     participant LB as Labelling
     participant ANN as AutoNN
     participant CG as Code Gen
-    participant GD as Deployer
+    participant GD as General Deployer
     participant OD as OnDevice Deployer
     
     activate DC
