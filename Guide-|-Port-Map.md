@@ -1,6 +1,6 @@
 # TANGO Containers Port Map
 
-As of 08 Sep. 2022, TANGO containers use pors as follows:
+As of 08 Sep. 2022, TANGO containers use ports as follows:
 
 |Container Name | Role | Docker Host Port | Detailed Port Map | Maintainer |
 |---------------|------|------------------|-------------------|------------|
