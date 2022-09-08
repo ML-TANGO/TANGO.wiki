@@ -25,21 +25,19 @@ sequenceDiagram
         Note right of DC : Create OnDevice Deployer Container
     end 
     deactivate DC
-
+    
     opt Dataset Preparation
        activate LB
        Note right of LB: User defined Dataset labelling
        deactivate LB
     end
 
-    activate PM
     Note right of PM: Project Setting
+    activate PM
     loop
       PM->>PM: Dataset Selection
       PM->>PM: Deploy Target Selection
     end
-      deactivate PM
-   
 
     Note over PM, ANN: Start AutoNN
     PM->>ANN: start_autonn(user_id, prj_id, hb_period=1)  
@@ -89,6 +87,7 @@ sequenceDiagram
               end              
               Note right of PM: Complete Workflow
         end 
+        deactivate PM
     end
     
 ```
