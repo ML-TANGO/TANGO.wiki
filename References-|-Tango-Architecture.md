@@ -1,5 +1,10 @@
 # TANGO Architecture
 
+## Introduction 
+
+TANGO is **T**aget **A**dtaptive **N**o Code Nueral Network **G**eneration and **O**peration framework for novices on machine learning and deep learning area.
+It aims to provide easy and no code based AI application build tool.
+
 ## Overall Control Flow in TANGO
 
 Following Sequence Diagram summarize the overall control flow among containers of TANGO.
