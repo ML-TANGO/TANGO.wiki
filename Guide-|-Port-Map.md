@@ -1,8 +1,9 @@
-h1. TANGO Containers Port Map
+# TANGO Containers Port Map
 
 As of 08 Sep. 2022, TANGO containers use pors as follows:
 
-|_. Container Name |_. Role |_. Docker Host Port |_. Detailed Port Map |_. Maintainer |
+|Container Name | Role | Docker Host Port | Detailed Port Map | Maintainer |
+|---------------|------|------------------|-------------------|------------|
 | web  | Project Manager | 8085 | 0.0.0.0:8085->8085/tcp, :::8085->8085/tcp | Tesla Systems |
 | db | PostgreSQL DB for Project Manager | None | 5432/tcp | Tesla Systems |
 | vis2code  | NN Model Visualization | 8091 |0.0.0.0:8091->8091/tcp, :::8091->8091/tcp | HongIk University |
