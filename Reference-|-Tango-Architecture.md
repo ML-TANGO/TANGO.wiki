@@ -15,29 +15,43 @@ sequenceDiagram
     participant OD as OnDevice Deployer
     
     activate DC
-    Note right of DC : Build Docker Images for Containers of TANGO
-    loop TAGO container creation
-        Note right of DC : Create Project Manager Container
-        Note right of DC : Create Labelling Container
-        Note right of DC : Create AutoNN Container
-        Note right of DC : Create Code Gen Container
-        Note right of DC : Create General Deployer Container
-        Note right of DC : Create OnDevice Deployer Container
-    end 
-    deactivate DC
-    
-    opt Dataset Preparation
-       activate LB
-       Note right of LB: User defined Dataset labelling
-       deactivate LB
-    end
 
-    Note right of PM: Project Setting
-    activate PM
-    loop
-      PM->>PM: Dataset Selection
-      PM->>PM: Deploy Target Selection
-    end
+    rect rgba(191, 223, 255, 0.7)
+        loop TAGO contain image build
+           Note right of DC : Build Container Images for TANGO           
+        end
+    end 
+
+    rect rgba(191, 223, 255, 0.7)
+      loop TAGO container creation
+        Note right of DC : Start/Run Cotainers for TANGO 
+        DC->>PM : Project Manager
+        DC->>LB : Labelling
+        DC->>ANN : AutoNN   
+        DC->>CG : Code Gen
+        DC->>GD : General Deplolyer
+        DC->>OD : OnDevice Deplolyer      
+      end 
+    end 
+
+    deactivate DC
+
+    rect rgba(0, 255, 0, 0.4)
+      opt Dataset Preparation
+         activate LB
+         Note right of LB: User defined Dataset labelling
+         deactivate LB
+      end
+    end 
+
+    rect rgba(0, 255, 0, 0.4)
+      Note right of PM: Project Setting
+      activate PM
+      loop
+        PM->>PM: Dataset Selection
+        PM->>PM: Deploy Target Selection
+       end
+    end 
 
     Note over PM, ANN: Start AutoNN
     PM->>ANN: start_autonn(user_id, prj_id, hb_period=1)  
@@ -48,7 +62,9 @@ sequenceDiagram
     end
 
     alt AutoNN Fail
-        ANN->>PM: aborted(from="autonn")
+        break When AutoNN fails
+           ANN->>PM: aborted(from="autonn")
+        end
         Note right of PM: Workflow Fails at AutoNN
 
     else AutoNN Success
@@ -64,8 +80,10 @@ sequenceDiagram
         end
    
         alt Code Gen Fail
-            CG->>PM: aborted(from="code_gen")
-            Note right of PM: Workflow Fails at Code Gen
+            break When Code Gen fails
+              CG->>PM: aborted(from="code_gen")
+              Note right of PM: Workflow Fails at Code Gen
+            end
         else Code Gen Success
             CG->>PM: completed(from="code_gen")
             deactivate CG
@@ -79,8 +97,10 @@ sequenceDiagram
             end
             
               alt Deployment Fail
-                GD->>PM: aborted(from="deployment") 
-                Note right of PM: Workflow Fails at Deployment
+                break When Deployment Fails
+                  GD->>PM: aborted(from="deployment") 
+                  Note right of PM: Workflow Fails at Deployment
+                 end 
               else Deployment Success
                 GD->>PM: completed(from="deployment")  
                 deactivate GD
@@ -91,3 +111,4 @@ sequenceDiagram
     end
     
 ```
+> Sequence Diagram made with [mermaid](https://mermaid-js.github.io/mermaid/#/) by Hongsoog
