@@ -12,6 +12,9 @@ GitHub에 자신의 로컬브랜치(e.g., `etri_feature01`)에서 작업한 결�
 
 ## 용어 설명
 
+References:
+* [GitHub Glossary](https://docs.github.com/en/get-started/quickstart/github-glossary)
+
 본 문서에서 사용하는 용어들에 대하여 아래와 같이 정의한다.
 
 * 원격 저장소(Remote Repo, Origin, Upstream등로 불림): https://github.com/ML-TANGO/TANGO 와 같이 협업을 위하여 공동으로 사용하는 GitHub 저장소
