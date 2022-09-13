@@ -34,11 +34,11 @@ All containers except for Project Manager should expose following APIs for Proje
 ```python
 start(project_id=<project_id>, user_id=<user_id>, hb_peirod=1000)
 ```
-The Main continer calls `start()` in order to make the member container start its task.
+The main continer calls `start()` in order to make the member container start its task.
 * `hb_period` specifies the heartbeat interval in milli-second unit, when `status()` calling inverval in case of `<status>="running"`
 
 ```
 stop(project_id=<project_id>, user_id=<user_id>)
 ```
-The Main continer calls `stop()` in order to make the member container stop its task.
+The main continer calls `stop()` in order to make the member container stop its task.
 
