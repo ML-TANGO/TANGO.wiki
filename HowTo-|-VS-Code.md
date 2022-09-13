@@ -13,7 +13,32 @@ The [Remote Development extension pack](https://aka.ms/vscode-remote/download/ex
 * [Remote - Containers](https://code.visualstudio.com/docs/remote/containers) - Work with a separate toolchain or container-based application inside (or mounted into) a container.
 * [Remote - WSL](https://code.visualstudio.com/docs/remote/wsl) - Get a Linux-powered development experience in the Windows Subsystem for Linux.
 
+### VS Code Remote Tutorials
+
+| Tutorial	| Description |
+|:---------------|:-------------|
+|[Remote via SSH](https://code.visualstudio.com/docs/remote/ssh-tutorial)|	Connect to remote and virtual machines with Visual Studio Code via SSH.|
+|[Work in WSL](https://code.visualstudio.com/docs/remote/wsl-tutorial)|	Run Visual Studio Code in Windows Subsystem for Linux.|
+|[Develop in Containers](https://code.visualstudio.com/docs/remote/containers-tutorial)|	Run Visual Studio Code in a Docker Container.|
+|[GitHub Codespaces](https://docs.github.com/github/developing-online-with-codespaces/using-codespaces-in-visual-studio-code)|	Connect to a codespace with Visual Studio Code.|
 
 
 
-## VS Code Extension for Python and PEP8
+
+
+## VS Code for Python
+
+* [Getting Started with Python in VS Code](https://code.visualstudio.com/docs/python/python-tutorial)
+* [Python extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
+  * include IntelliSense (Pylance), linting, debugging, code navigation, code formatting, refactoring, variable explorer, test explorer, and more!
+
+* [autoDocstring - Python Docstring Generator](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring)
+
+## Others for PEP8
+
+* [yapf](https://github.com/google/yapf)
+
+
+
+
+
