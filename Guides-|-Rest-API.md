@@ -8,14 +8,19 @@ In TANGO, there is two types of container.
 
 As a whole workflow coordinator, Project Manager should expose following APIs for workflow participant containers reports its current status:
 
-* `started(project_id=<project_id>, user_id=<user_id>, from=<container_id>)`
-* `heartbeat(project_id=<project_id>, user_id=<user_id>, from=<container_id>)`
-* `stopped(project_id=<project_id>, user_id=<user_id>, from=<container_id>)`
-* `completed(project_id=<project_id>, user_id=<user_id>, from=<container_id>)`
+`status(from=<container_id>, status=<status>)`
+where <status> is one of the following values:
+* "running" : reports that container of `<container_id>` is running, reported at interval of`<hb_period>`
+* "completed": reports that container of `<container_id>` finishes its task
+* "fail": reports that container of `<container_id>` fails or stopped.
 
 
 ## Member Containers
 
 All containers except for Project Manager should expose following APIs for Project Manager start/stop its workflow participant containers:
-* `start(project_id=<project_id>, user_id=<user_id>)`
-* `stop(project_id=<project_id>, user_id=<user_id>)`
+
+`start(project_id=<project_id>, user_id=<user_id>)`
+* instructs the container to start its task.
+
+`stop(project_id=<project_id>, user_id=<user_id>)`
+* instructs the container to stop its task.
