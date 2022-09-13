@@ -26,10 +26,13 @@ where <status> is one of the following values:
 All containers except for Project Manager should expose following APIs for Project Manager start/stop its workflow participant containers:
 
 ```python
-start(project_id=<project_id>, user_id=<user_id>)
+start(project_id=<project_id>, user_id=<user_id>, tb_interval=1000)
 ```
 Project Manager calls `start()` in order to make the container to start its task.
 
-`stop(project_id=<project_id>, user_id=<user_id>)`
+```
+stop(project_id=<project_id>, user_id=<user_id>)
+```
+
 Project Manager calls `stop()` in order to make the container to start its task.
 
