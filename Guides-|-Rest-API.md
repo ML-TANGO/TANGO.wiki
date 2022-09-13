@@ -21,9 +21,10 @@ status(from=<container_id>, status=<status>)
 
 The member containers calls `status()` to indicate theirs current status, where `<status>` is one of the following values:
 * "started" : report that container of `<container_id>` starts it task.
+* "stopped" : report that container of `<container_id>` stops it task.
 * "running" : reports that container of `<container_id>` is running, reported at interval of`<hb_period>`
-* "completed": reports that container of `<container_id>` finishes its task
-* "failed": reports that container of `<container_id>` fails or stopped.
+* "completed": reports that container of `<container_id>` finishes its task successfully.
+* "failed": reports that container of `<container_id>` fails.
 
 
 ## Rest APIs provided by the member containers
@@ -31,9 +32,10 @@ The member containers calls `status()` to indicate theirs current status, where 
 All containers except for Project Manager should expose following APIs for Project Manager start/stop its workflow participant containers:
 
 ```python
-start(project_id=<project_id>, user_id=<user_id>, tb_interval=1000)
+start(project_id=<project_id>, user_id=<user_id>, hb_peirod=1000)
 ```
 The Main continer calls `start()` in order to make the member container start its task.
+* `hb_period` specifies the heartbeat interval in milli-second unit, when `status()` calling inverval in case of `<status>="running"`
 
 ```
 stop(project_id=<project_id>, user_id=<user_id>)
