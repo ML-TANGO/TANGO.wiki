@@ -6,7 +6,7 @@ In TANGO, there are two types of container.
 
 Project Manager keeps the project details and coordinates the member containers task with `start()/stop()` to start or stop the memeber container, while member containers report their status with `status()` once `start()` or `stop()` is called.
 
-## Main Container
+## Rest APIs provided by the main container
 
 As a whole workflow coordinator, the main container (Project Manager) should expose following APIs for member containers reports its current status:
 
@@ -21,7 +21,7 @@ The member containers calls `status()` to indicate theirs current status, where 
 * "failed": reports that container of `<container_id>` fails or stopped.
 
 
-## Member Containers
+## ## Rest APIs provided by the member containers
 
 All containers except for Project Manager should expose following APIs for Project Manager start/stop its workflow participant containers:
 
