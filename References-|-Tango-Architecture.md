@@ -64,7 +64,7 @@ sequenceDiagram
     end 
 
     Note over PM, ANN: Start AutoNN
-    PM->>ANN: start(user_id, prj_id, hb_period=1)  
+    PM->>ANN: start(user_id, prj_id, hb_period=1000)  
     activate ANN
 
     loop Every heartbeat period
@@ -96,34 +96,34 @@ sequenceDiagram
         alt Code Gen Fail
             rect rgba(255, 0, 0, 0.3)
               break When Code Gen fails
-                CG->>PM: status(from="code_gen")
+                CG->>PM: status(status="fail", from="code_gen")
                 Note right of PM: Workflow Fails at Code Gen
               end
             end
         else Code Gen Success
             rect rgba(0, 255, 0, 0.3)
-              CG->>PM: completed(from="code_gen")
+              CG->>PM: status(status="completed", from="code_gen")
               deactivate CG
             end
 
             Note over PM, GD: Start Deployment
-            PM->>GD: start_deployment(user_id, proj_id, hb_period=1)
+            PM->>GD: start(user_id, proj_id, hb_period=1000)
             activate GD
             
             loop Every heartbeat period
-                GD->>PM: hearbeat(from="deployment")
+                GD->>PM: status(status="running", from="deployment")
             end
             
               alt Deployment Fail
                 rect rgba(255, 0, 0, 0.3)
                   break When Deployment Fails
-                    GD->>PM: aborted(from="deployment") 
+                    GD->>PM: status(status="fail", from="deployment") 
                     Note right of PM: Workflow Fails at Deployment
                    end 
                 end
               else Deployment Success
                 rect rgba(0, 255, 0, 0.3)
-                  GD->>PM: completed(from="deployment")  
+                  GD->>PM: status(status="completed", from="deployment")  
                   deactivate GD
                 end
               end              
