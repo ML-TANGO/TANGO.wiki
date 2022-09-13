@@ -11,6 +11,8 @@ Project Manager keeps the project details and coordinates the member containers 
 | Main Container | `status()`|
 | Member Container | `start()`, `stop()`|
 
+
+
 ## Rest APIs provided by the main container
 
 As a whole workflow coordinator, the main container (Project Manager) should expose following APIs for member containers reports its current status:
@@ -42,3 +44,19 @@ stop(project_id=<project_id>, user_id=<user_id>)
 ```
 The main continer calls `stop()` in order to make the member container stop its task.
 
+### Member container state
+
+```mermaid
+stateDiagram-v2
+  [*] --> Started : start()
+  Started --> Running
+  Started --> Failed: Internal Error
+  Started --> Stopped: stop()
+  Running --> Stopped: stop()
+  Running --> Failed: Internal Error
+  Running --> Completed
+  Failed --> [*]
+  Stopped --> [*]
+  Completed --> [*]
+
+```
