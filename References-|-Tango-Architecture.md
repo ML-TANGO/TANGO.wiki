@@ -65,9 +65,13 @@ sequenceDiagram
        end
     end 
 
+    %% ====================
+    %% 1. AutoNN
+    %% ====================
     Note over PM, ANN: Start AutoNN
     PM->>ANN: start(user_id, prj_id, hb_period=1000)  
     activate ANN
+    ANN->>PM: status(status="started", from="autonn")
 
     loop Every heartbeat period
         ANN->>PM: status(status="running", from="autonn")
@@ -87,9 +91,13 @@ sequenceDiagram
           deactivate ANN
         end
 
+        %% ====================
+        %% 2. Code Gen
+        %% ====================
         Note over PM, CG: Start Code Gen
         PM->>CG: start(user_id, prj_id, hb_period=1000)  
         activate CG
+        CG->>PM: status(status="started", from="code_gen")
 
         loop Every heartbeat period
             CG->>PM: status(status="running", from="code_gen")
@@ -102,16 +110,21 @@ sequenceDiagram
                 Note right of PM: Workflow Fails at Code Gen
               end
             end
+
         else Code Gen Success
             rect rgba(0, 255, 0, 0.3)
               CG->>PM: status(status="completed", from="code_gen")
               deactivate CG
             end
 
+            %% ====================
+            %% 3. Deployment
+            %% ====================
             Note over PM, GD: Start Deployment
             PM->>GD: start(user_id, proj_id, hb_period=1000)
             activate GD
-            
+            GD->>PM: status(status="started", from="deployment")
+
             loop Every heartbeat period
                 GD->>PM: status(status="running", from="deployment")
             end
