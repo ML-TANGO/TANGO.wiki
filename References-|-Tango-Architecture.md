@@ -6,9 +6,8 @@ TANGO (**T**aget **A**daptive **N**o Code Nueral Network **G**eneration and **O*
 It aims to provide easy and no code based AI application build tool for novices who have some datasets but how to utilize them for AI application.
 It is based on MSA (Mircro Service Architecture) technology, especially Docker containers.
 
-## TANGO Ingredients
+## Containers in TANGO
 
-TBD
 
 
 ## Overall Control Flow in TANGO
@@ -65,39 +64,39 @@ sequenceDiagram
     end 
 
     Note over PM, ANN: Start AutoNN
-    PM->>ANN: start_autonn(user_id, prj_id, hb_period=1)  
+    PM->>ANN: start(user_id, prj_id, hb_period=1)  
     activate ANN
 
     loop Every heartbeat period
-        ANN->>PM: heartbeat(from="autonn")
+        ANN->>PM: status(status="running", from="autonn")
     end
 
     alt AutoNN Fail
         rect rgba(255, 0, 0, 0.3)
           break When AutoNN fails
-             ANN->>PM: aborted(from="autonn")
+             ANN->>PM: status(status="fail", from="autonn")
           end
         Note right of PM: Workflow Fails at AutoNN
         end
 
     else AutoNN Success
         rect rgba(0, 255, 0, 0.3)
-          ANN->>PM: completed(from="autonn")
+          ANN->>PM: status(status="completed", from="autonn")
           deactivate ANN
         end
 
         Note over PM, CG: Start Code Gen
-        PM->>CG: start_code_gen(user_id, prj_id, hb_period=1)  
+        PM->>CG: start(user_id, prj_id, hb_period=1)  
         activate CG
 
         loop Every heartbeat period
-            CG->>PM: heartbeat(from="code_gen")
+            CG->>PM: status(status="running", from="code_gen")
         end
    
         alt Code Gen Fail
             rect rgba(255, 0, 0, 0.3)
               break When Code Gen fails
-                CG->>PM: aborted(from="code_gen")
+                CG->>PM: status(from="code_gen")
                 Note right of PM: Workflow Fails at Code Gen
               end
             end
