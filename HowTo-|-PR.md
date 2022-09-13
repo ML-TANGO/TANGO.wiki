@@ -133,7 +133,7 @@ $ git merge main
 ```
 merge 과정에서 conflict(코드의 동일한 위치를 2명 이상이 동시에 수정하여, Git에 의한 자동 merge가 불가능한 상황)가 발생하는 경우, 해결해주어야 한다.
 
-git merge, conflict등에 대한 개념 설명은 아래의 생활코딩 유뷰트 영상을 참고
+git merge, conflict등에 대한 개념 설명은 아래의 생활코딩 유튜브 영상을 참고
 * [Hello Conflict - 알면 기능, 모르면 사고](https://youtu.be/wVUnsTsRQ3g)
 * [3 Way Merge](https://youtu.be/J0W-WA0aYJI)
 * [merge & conflict](https://youtu.be/0RqbZt_TZkY)
