@@ -14,7 +14,7 @@ As a whole workflow coordinator, Project Manager should expose following APIs fo
 status(from=<container_id>, status=<status>)
 ```
 
-where <status> is one of the following values:
+where `<status>` is one of the following values:
 * "started" : report that container of `<container_id>` starts it task.
 * "running" : reports that container of `<container_id>` is running, reported at interval of`<hb_period>`
 * "completed": reports that container of `<container_id>` finishes its task
