@@ -2,7 +2,7 @@
 
 ## Introduction 
 
-TANGO (**T**aget **A**dtaptive **N**o Code Nueral Network **G**eneration and **O**peration framework) is for novices on machine learning and deep learning area.
+TANGO (**T**aget **A**daptive **N**o Code Nueral Network **G**eneration and **O**peration framework) is for novices on machine learning and deep learning area.
 It aims to provide easy and no code based AI application build tool for novices who have some datasets but how to utilize them for AI application.
 It is based on MSA (Mircro Service Architecture) technology, especially Docker containers.
 
