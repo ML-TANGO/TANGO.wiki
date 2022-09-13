@@ -148,4 +148,4 @@ sequenceDiagram
     end
     
 ```
-> Sequence Diagram made with [mermaid](https://mermaid-js.github.io/mermaid/#/) by Hongsoog
+> Sequence Diagram made with [mermaid](https://mermaid-js.github.io/mermaid/#/)
