@@ -36,7 +36,7 @@ The [Remote Development extension pack](https://aka.ms/vscode-remote/download/ex
 
 ## Python Code Formatter 
 
-* [yapf](https://github.com/google/yapf) 
+* [YAPF](https://github.com/google/yapf) 
   * takes the code and reformats it to the best formatting that conforms to the style guide
 
 
