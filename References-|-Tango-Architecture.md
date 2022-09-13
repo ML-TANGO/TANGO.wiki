@@ -86,7 +86,7 @@ sequenceDiagram
         end
 
         Note over PM, CG: Start Code Gen
-        PM->>CG: start(user_id, prj_id, hb_period=1)  
+        PM->>CG: start(user_id, prj_id, hb_period=1000)  
         activate CG
 
         loop Every heartbeat period
