@@ -8,7 +8,9 @@ It is based on MSA (Mircro Service Architecture) technology, especially Docker c
 
 ## Containers in TANGO
 
-
+In TANGO, there is two types of container:
+* A Main Container : Project Manager, which coordinates other containers start and stop to proceed workflow.
+* One or More Member Containers: All containers except for Project Manager, which perform specific task in whole workflow.
 
 ## Overall Control Flow in TANGO
 
