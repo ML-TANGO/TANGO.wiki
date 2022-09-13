@@ -80,7 +80,7 @@ sequenceDiagram
     alt AutoNN Fail
         rect rgba(255, 0, 0, 0.3)
           break When AutoNN fails
-             ANN->>PM: status(from="autonn", status="fail")
+             ANN->>PM: status(from="autonn", status="failed")
           end
         Note right of PM: Workflow Fails at AutoNN
         end
@@ -106,7 +106,7 @@ sequenceDiagram
         alt Code Gen Fail
             rect rgba(255, 0, 0, 0.3)
               break When Code Gen fails
-                CG->>PM: status(from="code_gen", status="fail")
+                CG->>PM: status(from="code_gen", status="failed")
                 Note right of PM: Workflow Fails at Code Gen
               end
             end
@@ -132,7 +132,7 @@ sequenceDiagram
               alt Deployment Fail
                 rect rgba(255, 0, 0, 0.3)
                   break When Deployment Fails
-                    GD->>PM: status(from="deployment", status="fail" ) 
+                    GD->>PM: status(from="deployment", status="failed" ) 
                     Note right of PM: Workflow Fails at Deployment
                    end 
                 end
