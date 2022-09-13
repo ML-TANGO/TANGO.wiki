@@ -71,23 +71,23 @@ sequenceDiagram
     Note over PM, ANN: Start AutoNN
     PM->>ANN: start(user_id, prj_id, hb_period=1000)  
     activate ANN
-    ANN->>PM: status(status="started", from="autonn")
+    ANN->>PM: status(from="autonn", status="started")
 
     loop Every heartbeat period
-        ANN->>PM: status(status="running", from="autonn")
+        ANN->>PM: status(from="autonn", status="running")
     end
 
     alt AutoNN Fail
         rect rgba(255, 0, 0, 0.3)
           break When AutoNN fails
-             ANN->>PM: status(status="fail", from="autonn")
+             ANN->>PM: status(from="autonn", status="fail")
           end
         Note right of PM: Workflow Fails at AutoNN
         end
 
     else AutoNN Success
         rect rgba(0, 255, 0, 0.3)
-          ANN->>PM: status(status="completed", from="autonn")
+          ANN->>PM: status(from="autonn", status="completed", )
           deactivate ANN
         end
 
@@ -97,23 +97,23 @@ sequenceDiagram
         Note over PM, CG: Start Code Gen
         PM->>CG: start(user_id, prj_id, hb_period=1000)  
         activate CG
-        CG->>PM: status(status="started", from="code_gen")
+        CG->>PM: status(from="code_gen", status="started")
 
         loop Every heartbeat period
-            CG->>PM: status(status="running", from="code_gen")
+            CG->>PM: status(from="code_gen", status="running")
         end
    
         alt Code Gen Fail
             rect rgba(255, 0, 0, 0.3)
               break When Code Gen fails
-                CG->>PM: status(status="fail", from="code_gen")
+                CG->>PM: status(from="code_gen", status="fail")
                 Note right of PM: Workflow Fails at Code Gen
               end
             end
 
         else Code Gen Success
             rect rgba(0, 255, 0, 0.3)
-              CG->>PM: status(status="completed", from="code_gen")
+              CG->>PM: status(from="code_gen", status="completed")
               deactivate CG
             end
 
@@ -123,22 +123,22 @@ sequenceDiagram
             Note over PM, GD: Start Deployment
             PM->>GD: start(user_id, proj_id, hb_period=1000)
             activate GD
-            GD->>PM: status(status="started", from="deployment")
+            GD->>PM: status(from="deployment", status="started")
 
             loop Every heartbeat period
-                GD->>PM: status(status="running", from="deployment")
+                GD->>PM: status(from="deployment", status="running")
             end
             
               alt Deployment Fail
                 rect rgba(255, 0, 0, 0.3)
                   break When Deployment Fails
-                    GD->>PM: status(status="fail", from="deployment") 
+                    GD->>PM: status(from="deployment", status="fail" ) 
                     Note right of PM: Workflow Fails at Deployment
                    end 
                 end
               else Deployment Success
                 rect rgba(0, 255, 0, 0.3)
-                  GD->>PM: status(status="completed", from="deployment")  
+                  GD->>PM: status(from="deployment", status="completed")  
                   deactivate GD
                 end
               end              
