@@ -34,9 +34,10 @@ The [Remote Development extension pack](https://aka.ms/vscode-remote/download/ex
 
 * [autoDocstring - Python Docstring Generator](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring)
 
-## Others for PEP8
+## Python Code Formatter 
 
-* [yapf](https://github.com/google/yapf)
+* [yapf](https://github.com/google/yapf) 
+  * takes the code and reformats it to the best formatting that conforms to the style guide
 
 
 
