@@ -45,6 +45,51 @@ Curretnly, TANGO consists of following member containers;
 * `deploy` : deploys the generated code in `code_gen` on the specific target selected at project configuration
   * `deploy` consists of of `cloud_deploy` xor `ondevice_deploy`, which can be selected based on the user's choice on the target.
  
+## From TANGO Project Creation To Deployment onto Target Device
+
+Following flowchart illustrate the whole process of TANGO from Project Creation to DEployment of Codes onto the Target Device
+
+```mermaid
+flowchart TB
+  
+   subgraph P[TANGO Project Creation]
+     P1[Project Configuration]
+     P1 --> P11[Dataset Select] --> P12[Target Select] --> P2[Save Project]
+   end
+   
+   S([Start]) --> P1
+    
+   subgraph W[TANGO Workflow]
+     
+     P2 --> W1[Base Model Select]
+
+     subgraph A[AutoNN]
+       W1 --> W3{AutoNN Type?}
+       W3 -->|Neck NAS| W31[AutoNN based on Neck NAS] 
+       W3 -->|Backbone NAS| W32[AutoNN based on Backbone NAS]
+     end
+
+     W31 & W32 --> W4{NN Modification?}
+     
+     W4 -->|Yes| V[Visualizer]
+
+     subgraph CG[Code Generaton]
+        V & W4 -->|No| W5[Code Generation]
+     end
+
+     subgraph D[Code Deployment]
+       W5--> W6{Deployment Target?}
+
+       W6 -->|Cloud Target| W71[Cloud Deploy] 
+       W6 -->|OnDevice Target| W72[OnDevice Deploy]
+     end
+
+    end
+
+   W71 & W72 --> E([End])
+```
+
+
 ## Overall Control Flow in TANGO Project
 
 Following Sequence Diagram summarizes the overall control flow among containers within TANGO project.
