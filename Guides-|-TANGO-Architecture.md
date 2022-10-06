@@ -8,6 +8,10 @@
 
 ----
 
+> **Note**
+>
+> :point_right: This page contains some wide rendered images. If you want to see the whole contents with wider page, please use [Wide GitHub](https://github.com/ML-TANGO/TANGO/wiki/HowTo-%7C-Wide-GitHub-Page) extension of Chrome.
+
 ## Introduction 
 
 TANGO (**T**aget **A**daptive **N**o Code Nueral Network **G**eneration and **O**peration framework) is for novices on machine learning and deep learning area.
