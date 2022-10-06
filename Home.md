@@ -8,7 +8,7 @@
 > 
 > * [Editing wiki content](https://docs.github.com/en/communities/documenting-your-project-with-wikis/editing-wiki-content)
 > * [GitHub Wiki 사용법](https://velog.io/@movie/Github-Github-Wiki-%EC%93%B0%EA%B8%B0)
-> * [Complete list of github markdown emoji markup](https://gist.github.com/rxaviers/7360908)](https://gist.github.com/rxaviers/7360908)
+> * [Complete list of github markdown emoji markup](https://gist.github.com/rxaviers/7360908)
 
 ----
 
