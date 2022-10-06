@@ -33,7 +33,8 @@ References contains information on the technologies reference related to TANGO d
 
 HowTos contains miscellaneous useful information.
 
-* [Getting Started with GitHub]https://github.com/ML-TANGO/TANGO/wiki/HowTo-%7C-GitHub)
+* [Getting Started with GitHub](https://github.com/ML-TANGO/TANGO/wiki/HowTo-%7C-GitHub)
+* [GitHub Wiki TOC](https://github.com/ekalinin/github-markdown-toc)
 * [Wide GitHub Page](https://github.com/ML-TANGO/TANGO/wiki/HowTo-%7C-Wide-GitHub-Page), if you want more wide GitHub page view, use [Wide GitHub](https://chrome.google.com/webstore/detail/wide-github/kaalofacklcidaampbokdplbklpeldpj?hl=ko) extension for Chrome browser.
  * [VS code](https://github.com/ML-TANGO/TANGO/wiki/HowTo-%7C-VS-Code): recommended editor, if you don't have any preference to existing editor
 
