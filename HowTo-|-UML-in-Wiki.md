@@ -27,9 +27,13 @@ MemberRepository <|-- MemoryMemberRepository
 * you can edit puml content at online [PUML Server](http://www.plantuml.com/plantuml/uml) and the copy the codes into your `repo/docs/test.puml` file
 * Online pulm server you should wrap you uml code with `@startuml ... @enduml` but removes it `repo/docs/test.puml` file
 
-Then, in your Markdown Wiki, insert UML rendering images Plant UML proxy function `http://www.plantuml.com/plantuml/proxy&src` as follows:
+Then, in your Markdown Wiki, insert UML rendering images using Plant UML proxy function `http://www.plantuml.com/plantuml/proxy` as follows:
+```
+![class-diagram](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/test.puml)
+```
+Note that the value of  `src` paramter for Plant UML proxy call should have following pattern;`
+https://raw.githubusercontent.com` instead of `https://github.com/` and remaining URL parts use following syntax.
 
-`src` value should have following pattern;`https://raw.githubusercontent.com` instead of `https://github.com/` and remaining URL parts use following syntax.
 ```
 https://raw.githubusercontent.com/:owner/:repo/:branch/:file_path
 ```
@@ -38,11 +42,8 @@ https://raw.githubusercontent.com/:owner/:repo/:branch/:file_path
 * `:brach:` : branch name in the repository
 * `:file_patt:` : puml file path in the repository
 
-```
-![class-diagram](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/test.puml)
-```
 Then, Plant UML proxy (http://www.plantuml.com/plantuml/proxy`) is called with `test.puml` file in your GitHub repo and renering result will be returned.
 
-Result:
+Final Result:
 
 ![class-diagram](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/test.puml)
