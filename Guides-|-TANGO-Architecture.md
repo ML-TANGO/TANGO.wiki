@@ -28,15 +28,16 @@ In TANGO, there is two types of container:
 
 `Project Manager` container (after here, simply Project Manager) provides project confiugration and execution of workflow defined int the project configuration for login user. Here, project means the TANGO project, which provide No code based automatic neural network model generation, based on the user's deployment target HW and dataset, and deployment to the designated target HW with optimized neural network model for AI applications.
 
-At project creation phase, Users configure following information and save it.
-* dataset or public dataset (e.g., [COCO dataset](https://cocodataset.org/#home) ).
-* tagert HW, on which the optimzed neural network deployed.
-* user's customized workflow, user can select 
+At **TANGO project creation phase**, ussers configure following information and save it.
+* Dataset: custom dataset or public dataset (e.g., [COCO dataset](https://cocodataset.org/#home) ).
+* Target Device: on which the optimzed neural network code deployed.
+* User's customized workflow, user can use following task selectively
   * NAS (Network Architecture Search) type used in `auto_nn`
-  * use of visualizer for his/her own enhancement of model from the `auto_nn`
+    ** Backbone NAS or Neck NAS
+  * use of visualizer for adding your own enhancement on the model generated from the `auto_nn` phase
 
-Upon completion of TANGO project creation, Project Manager coordinates the TANGO workflow which compprized of start, monitoring result of the member container exectuion for specific task.
-* it start the member container one by one as defined in the TANGO workflow.
+Upon completion of TANGO project creation, Project Manager coordinates the TANGO workflow; start, monitoring result of the member container exectuion for specific task and start next task if the previous task was successfule completed .
+* Project Manager iterates over tasks one by one as defined in the workflow of TANGO project by starting corresponding member container.
 
 ### Member Containers
 Curretnly, TANGO consists of following member containers;
