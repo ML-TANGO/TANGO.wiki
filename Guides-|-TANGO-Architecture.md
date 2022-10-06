@@ -72,11 +72,13 @@ flowchart TB
      W31 & W32 --> W4{NN Modification?}
      
      W4 -->|Yes| V[Visualizer]
-
-     subgraph CG[Code Generaton]
-        V & W4 -->|No| W5[Code Generation]
+     
+     subgraph CG[Code Generation]
+        
+        W4 -->|No| W5[Code Generation]
+        V --> W5
      end
-
+     
      subgraph D[Code Deployment]
        W5--> W6{Deployment Target?}
 
