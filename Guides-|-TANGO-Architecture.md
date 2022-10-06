@@ -95,7 +95,7 @@ flowchart TB
 
    W71 & W72 --> E([End])
 ```
-
+> Above flowchar was prepared with [mermaid](https://mermaid-js.github.io/mermaid/#/) using [Mermaid Online Editor](https://mermaid.live/edit)
 
 ## Overall Control Flow in TANGO Project
 
@@ -278,4 +278,4 @@ sequenceDiagram
         end %% end of alt else for Code Gen Fail/Success
     end
 ```
-> Sequence Diagram made with [mermaid](https://mermaid-js.github.io/mermaid/#/)
+> Above sequence diagram was prepared with [mermaid](https://mermaid-js.github.io/mermaid/#/) using [Mermaid Online Editor](https://mermaid.live/edit)
