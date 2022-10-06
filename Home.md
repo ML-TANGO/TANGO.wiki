@@ -2,7 +2,7 @@
 
 [TANGO Wiki](https://github.com/ML-TANGO/TANGO/wiki) keeps useful documents and information using TANGO guides, references and howtos.
 
-:bulb: You can access all Wiki documents in the right Side Menu in the Wiki page.
+:bell: You can access all Wiki documents in the right Side Menu in the Wiki page.
 
 > References on GitHub Wiki
 > 
