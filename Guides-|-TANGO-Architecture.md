@@ -13,9 +13,34 @@ In TANGO, there is two types of container:
 * A Main Container : Project Manager, which coordinates other containers start and stop to proceed workflow.
 * One or More Member Containers: All containers except for Project Manager, which perform specific task in whole workflow.
 
-## Overall Control Flow in TANGO
+### Main Container
 
-Following Sequence Diagram summarize the overall control flow among containers within TANGO.
+`Project Manager` container (after here, simply Project Manager) provides project confiugration and execution of workflow defined int the project configuration for login user. Here, project means the TANGO project, which provide No code based automatic neural network model generation, based on the user's deployment target HW and dataset, and deployment to the designated target HW with optimized neural network model for AI applications.
+
+At project creation phase, Users configure following information and save it.
+* dataset or public dataset (e.g., [COCO dataset](https://cocodataset.org/#home) ).
+* tagert HW, on which the optimzed neural network deployed.
+* user's customized workflow, user can select 
+  * NAS (Network Architecture Search) type used in `auto_nn`
+  * use of visualizer for his/her own enhancement of model from the `auto_nn`
+
+Upon completion of TANGO project creation, Project Manager coordinates the TANGO workflow which compprized of start, monitoring result of the member container exectuion for specific task.
+* it start the member container one by one as defined in the TANGO workflow.
+
+### Member Containers
+Curretnly, TANGO consists of following member containers;
+* `labelling`: provides functionality to prepare user's own dataset annotation suitable for classification and detection tasks and [COCO dataset](https://cocodataset.org/#home) import.
+* `base_model_select`: suggests the basic neural network model suitable for user's dataset.
+* `auto_nn`: generate an automatic neural network based on the neural network model selected from `base_model_select` and deploy target information defined project configuration.
+  * `auto_nn` consists of Neck NAS (Network Architecture Search) and Backbone NAS. User select which NAS used for `auto_nn`
+* `visualizer`: provides editing functionaliy on the model from `auto_nn`, if user select this feature in the workflow defined in project configuration.
+* `code_gen`: generates template codes around the model, passed from `auto_nn` or `visualizer`, for use in deployment target.
+* `deploy` : deploys the generated code in `code_gen` on the specific target selected at project configuration
+  * `deploy` consists of of `cloud_deploy` xor `ondevice_deploy`, which can be selected based on the user's choice on the target.
+ 
+## Overall Control Flow in TANGO Project
+
+Following Sequence Diagram summarizes the overall control flow among containers within TANGO project.
 
 ```mermaid
 sequenceDiagram
