@@ -9,7 +9,7 @@ References:
 
 ----
 
-First create *.pulm file in the GitHub repo (e.g., `repo/docs/test.puml`) and add puml code in the file. 
+First create *.pulm file in the GitHub repo (e.g., `repo/docs/test.puml`) and add following puml code in the file. 
 For example,
 ```
 @startuml
