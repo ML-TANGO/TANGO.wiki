@@ -6,12 +6,30 @@ In TANGO, there are two types of container.
 
 Project Manager keeps the project details and coordinates the member containers task with `start()` to start the specific taks at the memeber container, periodically (defined as heart beat frequency, default: 2 sec) calls `status_request()` of the member container to get the member container status. Member container notifies its task success or fail to the Project Manager with `status_report().
 
+```mermaid
+classDiagram
+    direction LR
+
+    Project Manager "1" .. "n" Member Container
+
+    class Project Manager
+    Project Manager: +status_report(container_id=<container_id>, user_id=<user_id>, project_id=<project_id>, status=<status>)
+
+    class Member Container
+    Member Container: +start(project_id=<project_id>, user_id=<user_id>)
+    Member Container: +stop(project_id=<project_id>, user_id=<user_id>)
+    Member Container: +status_request(project_id=<project_id>, user_id=<user_id>)
+
+```
+
+
 Containers should implement the following core Rest API for other containers calls;
 
 | Container Type | Rest API exposed to other containers |
 |:---------------|:----------|
 | Main Container | `status_report()`|
 | Member Container | `start()`, `stop()`, `status_request()`|
+
 
 * In addition to this core APIs, each container can implement its own private of public APIs if needed.
 * Refer to [Guide | TANGO Archtecture](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-TANGO-Architecture) for usage of the Rest APIs between Project Manager and Member Containers
