@@ -1,4 +1,4 @@
-# Mermaid Introduction
+# Mermaid
 
 reference:
 * [Mermaid README](https://mermaid-js.github.io/mermaid/#/README)
@@ -10,7 +10,9 @@ ermaid is a JavaScript based diagramming and charting tool that uses Markdown-in
 Diagramming and documentation costs precious developer time and gets outdated quickly. But not having diagrams or docs ruins productivity and hurts organizational learning.
 Mermaid addresses this problem by enabling users to create easily modifiable diagrams, it can also be made part of production scripts (and other pieces of code).
 
-Mermaid allows even non-programmers to easily create detailed and diagrams through the [Mermaid Live Editor](https://mermaid.live/).
-[Tutorials](https://mermaid-js.github.io/mermaid/#/./Tutorials) has video tutorials. Use Mermaid with your favorite applications, check out the list of [Integrations and Usages of Mermaid](https://mermaid-js.github.io/mermaid/#/./integrations).
+* Mermaid allows even non-programmers to easily create detailed and diagrams through the [Mermaid Live Editor](https://mermaid.live/).
+* [Tutorials](https://mermaid-js.github.io/mermaid/#/./Tutorials) has video tutorials. 
+
+Use Mermaid with your favorite applications, check out the list of [Integrations and Usages of Mermaid](https://mermaid-js.github.io/mermaid/#/./integrations).
 
 For a more detailed introduction to Mermaid and some of its more basic uses, look to the [Beginner's Guide](https://mermaid-js.github.io/mermaid/#/./n00b-overview) and [Usage](https://mermaid-js.github.io/mermaid/#/./usage).
