@@ -198,5 +198,12 @@ The `layer` in the `basemodel.yml` uses following conventions;
 
 VGG16.json : output of Visulizer developed by HongIk Unic
 ```json
-
+Node
+    "order": Integer
+    "layer": Char
+    "parameters": Text
+Edge
+    "id": Integer
+    "prior": Integer
+    "next": Integer
 ```
