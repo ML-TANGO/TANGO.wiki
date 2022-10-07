@@ -15,44 +15,44 @@
 ## Introduction 
 
 TANGO (**T**aget **A**daptive **N**o Code Nueral Network **G**eneration and **O**peration framework) is for novices on machine learning and deep learning area.
-It aims to provide easy and no code based AI application build tool for novices who have some datasets but how to utilize them for AI application.
+It aims to provide easy and no-code based AI application build tool for novices who have some datasets but know how to utilize them for AI application.
 It is based on MSA (Mircro Service Architecture) technology, especially Docker containers.
 
 ## Containers in TANGO
 
-In TANGO, there is two types of container:
-* A Main Container : Project Manager, which coordinates other containers start and stop to proceed workflow.
-* One or More Member Containers: All containers except for Project Manager, which perform specific task in whole workflow.
+In TANGO, there are two types of container:
+* A Main Container : Project Manager, which makes other containers start or stop as well as coordinates them to proceed workflow.
+* One or More Member Containers: All containers except for Project Manager, which perform specific tasks in whole workflow.
 
 ### Main Container
 
-`Project Manager` container (after here, simply Project Manager) provides project confiugration and execution of workflow defined int the project configuration for login user. Here, project means the TANGO project, which provide No code based automatic neural network model generation, based on the user's deployment target HW and dataset, and deployment to the designated target HW with optimized neural network model for AI applications.
+`Project Manager` container (after here, simply Project Manager) provides project configuration and execution of workflow defined int the project configuration for login user. Here, project means the TANGO project, which provide No code based automatic neural network model generation, based on the user's deployment target HW and dataset, and deployment to the designated target HW with optimized neural network model for AI applications.
 
-At **TANGO project creation phase**, ussers configure following information and save it.
+At **TANGO project creation phase**, users configure following information and save it.
 * Dataset: custom dataset or public dataset (e.g., [COCO dataset](https://cocodataset.org/#home) ).
-* Target Device: on which the optimzed neural network code deployed.
+* Target Device: on which the optimized neural network code deployed.
 * User's customized workflow, user can use following task selectively
   * NAS (Network Architecture Search) type used in `auto_nn`
     ** Backbone NAS or Neck NAS
   * use of visualizer for adding your own enhancement on the model generated from the `auto_nn` phase
 
-Upon completion of TANGO project creation, Project Manager coordinates the TANGO workflow; start, monitoring result of the member container exectuion for specific task and start next task if the previous task was successfule completed .
+Upon completion of TANGO project creation, Project Manager coordinates the TANGO workflow; start, monitoring result of the member container execution for specific task and start next task if the previous task was successfully completed .
 * Project Manager iterates over tasks one by one as defined in the workflow of TANGO project by starting corresponding member container.
 
 ### Member Containers
-Curretnly, TANGO consists of following member containers;
+Currently, TANGO consists of following member containers;
 * `labelling`: provides functionality to prepare user's own dataset annotation suitable for classification and detection tasks and [COCO dataset](https://cocodataset.org/#home) import.
 * `base_model_select`: suggests the basic neural network model suitable for user's dataset.
 * `auto_nn`: generate an automatic neural network based on the neural network model selected from `base_model_select` and deploy target information defined project configuration.
   * `auto_nn` consists of Neck NAS (Network Architecture Search) and Backbone NAS. User select which NAS used for `auto_nn`
-* `visualizer`: provides editing functionaliy on the model from `auto_nn`, if user select this feature in the workflow defined in project configuration.
+* `visualizer`: provides editing functionally on the model from `auto_nn`, if user select this feature in the workflow defined in project configuration.
 * `code_gen`: generates template codes around the model, passed from `auto_nn` or `visualizer`, for use in deployment target.
 * `deploy` : deploys the generated code in `code_gen` on the specific target selected at project configuration
   * `deploy` consists of of `cloud_deploy` xor `ondevice_deploy`, which can be selected based on the user's choice on the target.
  
 ## From TANGO Project Creation To Deployment onto Target Device
 
-Following flowchart illustrate the whole process of TANGO from Project Creation to DEployment of Codes onto the Target Device
+Following flowchart illustrate the whole process of TANGO from Project Creation to Deployment of Codes onto the Target Device
 
 ```mermaid
 flowchart TB
@@ -128,8 +128,8 @@ sequenceDiagram
         DC->>ANN : AutoNN   
         DC->>ANN : Vis2Code        
         DC->>CG : Code Gen
-        DC->>CD : Cloud Deploly
-        DC->>OD : OnDevice Deploly
+        DC->>CD : Cloud Deploy
+        DC->>OD : OnDevice Deploy
       end 
     end 
 
@@ -168,14 +168,14 @@ sequenceDiagram
     alt AutoNN Fail
         rect rgba(255, 0, 0, 0.3)
           break When AutoNN fails
-             ANN->>PM:status_report(conatiner_id="autonn", user_id=uid, project_id=pid, result="falied")
+             ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="falied")
           end
         Note right of PM: Workflow Fails at AutoNN
         end
 
     else AutoNN Success
         rect rgba(0, 255, 0, 0.3)
-          ANN->>PM:status_report(conatiner_id="autonn", user_id=uid, project_id=pid, result="success")
+          ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
           deactivate ANN
         end
  
@@ -197,14 +197,14 @@ sequenceDiagram
         alt Code Gen Fail
             rect rgba(255, 0, 0, 0.3)
               break When Code Gen fails
-                CG->>PM:status_report(conatiner_id="code_gen", user_id=uid, project_id=pid, result="falied")
+                CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="falied")
                 Note right of PM: Workflow Fails at Code Gen
               end
             end
 
         else Code Gen Success
             rect rgba(0, 255, 0, 0.3)
-              CG->>PM:status_report(conatiner_id="code_gen", user_id=uid, project_id=pid, result="success")
+              CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
               deactivate CG
             end
 
@@ -228,14 +228,14 @@ sequenceDiagram
                 alt Cloud Deployment Fail
                     rect rgba(255, 0, 0, 0.3)
                         break When Cloud Deployment Fails
-                            CD->>PM:status_report(conatiner_id="cloud_deployment", user_id=uid, project_id=pid, result="falied")
+                            CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="falied")
                             Note right of PM: Workflow Fails at Cloud Deployment
                         end %% end of break
                     end %% end of rect
 
                 else Cloud Deployment Success
                     rect rgba(0, 255, 0, 0.3)
-                        CD->>PM:status_report(conatiner_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
+                        CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
                         deactivate CD
                     end %% end of rect
                 end %% end of alt else   \
@@ -258,14 +258,14 @@ sequenceDiagram
                 alt OnDevice Deployment Fail
                     rect rgba(255, 0, 0, 0.3)
                         break When Cloud Deployment Fails
-                            OD->>PM:status_report(conatiner_id="ondevice_deployment", user_id=uid, project_id=pid, result="falied")
+                            OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="falied")
                             Note right of PM: Workflow Fails at OnDevice Deployment
                         end %% end of break
                     end %% end of rect
                     
                 else OnDevice Deployment Success
                     rect rgba(0, 255, 0, 0.3)
-                        OD->>PM:status_report(conatiner_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
+                        OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
                         deactivate OD
                     end %% end of rect
 
