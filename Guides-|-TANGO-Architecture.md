@@ -1,10 +1,12 @@
 # TANGO Architecture
 
-* [Introduction](#introduction)
-  * [Containers in TANGO](#containers-in-tango)
-    * [Main Container](#main-container)
-    * [Member Containers](#member-containers)
-  * [Overall Control Flow in TANGO Project](#overall-control-flow-in-tango-project)
+- [TANGO Architecture](#tango-architecture)
+  - [Introduction](#introduction)
+  - [Containers in TANGO](#containers-in-tango)
+    - [Main Container](#main-container)
+    - [Member Containers](#member-containers)
+  - [From TANGO Project Creation To Deployment onto Target Device](#from-tango-project-creation-to-deployment-onto-target-device)
+  - [Overall Control Flow in TANGO Project](#overall-control-flow-in-tango-project)
 
 ----
 
@@ -66,25 +68,28 @@ flowchart TB
     
    subgraph W[TANGO Workflow]
      
-     P2 --> W1[Base Model Select]
-
-     subgraph A[AutoNN]
-       W1 --> W3{AutoNN Type?}
-       W3 -->|Neck NAS| W31[AutoNN based on Neck NAS] 
-       W3 -->|Backbone NAS| W32[AutoNN based on Backbone NAS]
+     subgraph BMS[Base Model Select]
+       P2 --> W1[1. Base Model Select]
      end
 
-     W31 & W32 --> W4{NN Modification?}
+     W1 --> C{Customize NN?}
+     C-->|Yes|V[Visualizer]
+     C -->|No| A1{NAS Type?}
+     V-->A1
+
+     subgraph A[2. AutoNN]
+       A1 -->|Neck NAS| A21[AutoNN based on Neck NAS] 
+       A1 -->|Backbone NAS| A22[AutoNN based on Backbone NAS]
+     end
+
+
      
-     W4 -->|Yes| V[Visualizer]
-     
-     subgraph CG[Code Generation]
+     subgraph CG[3. Code Generation]
         
-        W4 -->|No| W5[Code Generation]
-        V --> W5
+        A21 & A22 --> W5[Code Generation]
      end
      
-     subgraph D[Code Deployment]
+     subgraph D[4 Code Deployment]
        W5--> W6{Deployment Target?}
 
        W6 -->|Cloud Target| W71[Cloud Deploy] 
