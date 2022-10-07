@@ -2,7 +2,7 @@
 
 References:
 * [YAML Ain’t Markup Language (YAML™) version 1.2](https://yaml.org/spec/1.2.2/)
-* [https://www.yaml.info/}(https://www.yaml.info/) - offers various useful information for learning about YAML
+* [https://www.yaml.info/](https://www.yaml.info/) - offers various useful information for learning about YAML.
 * [YAML Tutorial: Everything You Need to Get Started in Minutes](https://www.cloudbees.com/blog/yaml-tutorial-everything-you-need-get-started)
 * [Complete YAML Course - Beginner to Advanced for DevOps and more!](https://youtu.be/IA90BTozdow) - YouTube
 * [Get started with Docker Compose](https://docs.docker.com/compose/gettingstarted/)
