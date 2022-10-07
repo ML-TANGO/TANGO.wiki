@@ -2,6 +2,9 @@
 ----
 
 # What is YAML?
+
+> based on [YAML Ain’t Markup Language (YAML™) version 1.2](https://yaml.org/spec/1.2.2/)
+
 YAML is a computer data serialization language.
 
 A YAML document represents a computer program's native data structure in a human readable text form. A node in a YAML document can have three basic data types:
@@ -35,6 +38,8 @@ Let's write an invoice.
 
 It has a number, a name and an address, order items and more.
 
+----
+
 ### Mapping
 
 The most common top level data type are mappings. A mapping maps values to keys. Keys and values are separated with a colon and a space `:` .
@@ -55,12 +60,11 @@ name: Santa Claus
 address: North Pole
 ```
 * The `---` is explicity starting a [Document](https://www.yaml.info/learn/document.html).
-
 * It marks the following content as YAML, but it is optional.
-
-It has some use cases, and it is needed when you have multiple Documents in one file.
-
+* It has some use cases, and it is needed when you have multiple Documents in one file.
 * Read more about it in the [Document Chapter](https://www.yaml.info/learn/document.html).
+
+----
 
 ### Nested Mappings
 
@@ -81,8 +85,9 @@ address:
   zip: 12345
   city: North Pole
 ```
+* **Don't forget the indentation.** 
 
-**Don't forget the indentation.** If you write it like this:
+If you write it like this:
 
 ```yaml
 invoice number: 314159
@@ -106,24 +111,20 @@ zip: 12345
 city: North Pole
 ```
 
+----
+
 ### Sequence
 
 A sequence is a list (or array) of scalars (or other sequences or mappings).  
 * A sequence item starts with a hyphen and a space - .
 
 Here is the list of YAML inventors:
-
-```
-
-- Oren Ben-Kiki
-- Clark Evans
-- Ingy döt Net
-```
+* Oren Ben-Kiki
+* Clark Evans
+* Ingy döt Net
 
 Now back to our invoice. We map a list of scalars to the key `order items`.
-
 * The sequence must start on the next line:
-
 
 ```yaml
 invoice number: 314159
@@ -153,10 +154,11 @@ order items:
 - Wrapping Paper
 ```
 
+----
+
 ### Nested Sequences
 
 You can also nest sequences. The typical example is a List of Dice Rolls.  
-
 * The nested sequence items can follow directly on the same line:
 
 ```yaml
@@ -176,10 +178,14 @@ YAML allows to write that in a more compact way, the [Flow Style](https://www.ya
 ```
 * Read more about it in the [Flow Style Chapter](https://www.yaml.info/learn/flowstyle.html).
 
+----
+
 ### Aliases / Anchors
 
-Let's add a billing address to the invoice. 
-In our case it is the same as the shipping address. We rename address to shipping address and add billing address:
+Let's add a billing address to the invoice.  
+* In our case it is the same as the shipping address. 
+
+We rename address to shipping address and add billing address:
 
 ```yaml
 
@@ -199,10 +205,9 @@ order items:
 - Sled
 - Wrapping Paper
 ```
+* Now that's a bit wasted space. If it's the same address, you don't need to repeat it. Use an [Alias](https://www.yaml.info/learn/index.html).
 
-Now that's a bit wasted space. If it's the same address, you don't need to repeat it. Use an [Alias](https://www.yaml.info/learn/index.html).
-
-* In the native data structure of a programming language, this would be a reference, pointer, or alias.
+In the native data structure of a programming language, this would be a reference, pointer, or alias.
 
 Before an [Alias](https://www.yaml.info/learn/index.html) can be used, it has to be created with an [Anchor](https://www.yaml.info/learn/index.html):
 
@@ -225,10 +230,13 @@ order items:
 When loaded into a native data structure, the `shipping address` and `billing address` point to the same data structure.
 * It depends on the capabilities of the programming language how this is implemented internally.
 
+----
 
 ## Configuration Management
 
 YAML is used in all kinds of applications as a configuration language.
+
+----
 
 ### Continuous Integration
 
@@ -359,7 +367,7 @@ So it's clever that GitHub Actions chose the `${{ ... }}` syntax, because the `$
 
 ----
 
-References:
+Further Readings:
 * [YAML Ain’t Markup Language (YAML™) version 1.2](https://yaml.org/spec/1.2.2/)
 * [https://www.yaml.info/](https://www.yaml.info/) - offers various useful information for learning about YAML.
 * [YAML Tutorial: Everything You Need to Get Started in Minutes](https://www.cloudbees.com/blog/yaml-tutorial-everything-you-need-get-started)

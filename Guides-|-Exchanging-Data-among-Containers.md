@@ -6,6 +6,7 @@ TOC
   - [dataset.yaml](#datasetyaml)
   - [basemodel.yaml](#basemodelyaml)
     - [Layer Notation](#layer-notation)
+    - [VGG16.json](#vgg16json)
   - [neural_net_info.yaml](#neural_net_infoyaml)
   - [deployment.yaml](#deploymentyaml)
   - [nn_model.zip](#nn_modelzip)
@@ -217,7 +218,10 @@ The `layer` in the `basemodel.yml` uses following conventions;
 | `MB` | [t,c,n,s] | Bottlenect Block use din Mobile Net V.2<br>t: channel multiple<br>c: final output channels<br>n: num of repetition |
 
 
-VGG16.json : output of Visulizer developed by HongIk Unic
+### VGG16.json 
+
+Current JSON format output of Visualizer developed by HongIk University.
+
 ```json
 Node
     "order": Integer
