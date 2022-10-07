@@ -19,6 +19,7 @@ Guides contains information on TANGO Architecture, Containter Port Map, Rest API
 
 * [TANGO Architecture](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-TANGO-Architecture)
 * [Container Port Map](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
+* [Exchanging Data among Containers](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Exchanging-Data-among-Containers)
 * [Rest API](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Rest-API)
 
 ## References :books:
