@@ -1,7 +1,13 @@
+## Tutorials on Docker
+* [Dockerfile tutorial by example - basics and best practices](https://takacsmark.com/dockerfile-tutorial-by-example-dockerfile-best-practices-2018/)
+* [Dockerfile Tutorial by Example - ( Part I - Basics )](https://youtu.be/6Er8MAvTWlI) - YouTube
+* [Dockerfile Tutorial by Example - ( Part II - Best practices )](https://youtu.be/ZcMr4G5DH7c) - YouTube
+
+
 ## Docker Document and Command References
 
-* [Docker Documents](https://docs.docker.com/]
-* [Docker Command Reference](https://docs.docker.com/engine/reference/commandline/cli/]
+* [Docker Documents](https://docs.docker.com/)
+* [Docker Command Reference](https://docs.docker.com/engine/reference/commandline/cli/)
 
 
 ## KB for Docker
