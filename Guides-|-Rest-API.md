@@ -79,7 +79,7 @@ Arguments use in this API
 
 ----
 
-## Rest APIs provided by the member containers
+## Core Rest APIs provided by the Member Containers
 
 All member containers should expose following core APIs for Project Manager to start/stop the member container's task and query on the task status;
 
@@ -172,3 +172,9 @@ stateDiagram-v2
   Completed --> [*]
 
 ```
+
+----
+
+## Extra Rest APIs provided by the Member Containers
+
+
