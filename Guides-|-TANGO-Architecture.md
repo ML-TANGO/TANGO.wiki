@@ -123,72 +123,62 @@ sequenceDiagram
     
     activate DC
 
-    rect rgba(255, 255, 224, 0.3) %% LightYellow
-        loop TAGO contain image build
-           Note right of DC : Build Container Images for TANGO           
-        end 
+    loop TANGO Container Image Build
+      Note right of DC : Build Container Images for TANGO           
     end 
 
-    rect rgba(255, 255, 224, 0.3) %% LightYellow
-      loop TAGO container creation
-        Note right of DC : Start/Run Service Containers for TANGO 
-        DC->>PM : Project Manager
-        DC->>LB : Labelling
-        DC->>BMS : Base Model Selector
-        DC->>ANN : AutoNN   
-        DC->>Vis2Code : Vis2Code        
-        DC->>CG : Code Gen
-        DC->>CD : Cloud Deploy
-        DC->>OD : OnDevice Deploy
-      end 
+    loop TANGO Container Instance Creation
+      Note right of DC : Start/Run Service Containers for TANGO 
+      DC->>PM : Project Manager
+      DC->>LB : Labelling
+      DC->>BMS : Base Model Selector
+      DC->>ANN : AutoNN   
+      DC->>Vis2Code : Vis2Code        
+      DC->>CG : Code Gen
+      DC->>CD : Cloud Deploy
+      DC->>OD : OnDevice Deploy
     end 
 
     deactivate DC
 
-    rect rgba(255, 255, 224, 0.3) %% LightYellow
-      opt Member Container Readiness Check
-         activate PM
-         PM ->> LB : status_request(user_id="", project_id="")
-         LB-->>PM: HTTP response 200 OK with text/plain "ready"
+    loop Member Container Readiness Check
+        activate PM
+        PM ->> LB : status_request(user_id="", project_id="")
+        LB-->>PM: HTTP response 200 OK with text/plain "ready"
 
-         PM ->> BMS : status_request(user_id="", project_id="")
-         BMS-->>PM: HTTP response 200 OK with text/plain "ready"
+        PM ->> BMS : status_request(user_id="", project_id="")
+        BMS-->>PM: HTTP response 200 OK with text/plain "ready"
 
-         PM ->> ANN : status_request(user_id="", project_id="")
-         ANN-->>PM: HTTP response 200 OK with text/plain "ready"
+        PM ->> ANN : status_request(user_id="", project_id="")
+        ANN-->>PM: HTTP response 200 OK with text/plain "ready"
 
-         PM ->> Vis2Code : status_request(user_id="", project_id="")
-         Vis2Code-->>PM: HTTP response 200 OK with text/plain "ready"
+        PM ->> Vis2Code : status_request(user_id="", project_id="")
+        Vis2Code-->>PM: HTTP response 200 OK with text/plain "ready"
 
-         PM ->> CG : status_request(user_id="", project_id="")
-         CG-->>PM: HTTP response 200 OK with text/plain "ready"
+        PM ->> CG : status_request(user_id="", project_id="")
+        CG-->>PM: HTTP response 200 OK with text/plain "ready"
 
-         PM ->> CD : status_request(user_id="", project_id="")
-         CD-->>PM: HTTP response 200 OK with text/plain "ready"
+        PM ->> CD : status_request(user_id="", project_id="")
+        CD-->>PM: HTTP response 200 OK with text/plain "ready"
 
-         PM ->> OD : status_request(user_id="", project_id="")
-         OD-->>PM: HTTP response 200 OK with text/plain "ready"
+        PM ->> OD : status_request(user_id="", project_id="")
+        OD-->>PM: HTTP response 200 OK with text/plain "ready"
 
-      end
-    end 
+    end
 
 
-    rect rgba(173, 255, 47, 0.3) %% GreenYellow
-      opt Dataset Preparation
+    opt Dataset Preparation
          activate LB
          Note right of LB: User defined Dataset labelling
          deactivate LB
-      end
-    end 
+    end
 
-    rect rgba(173, 255, 47, 0.3) %% GreenYellow
-      Note right of PM: Project Setting
-      activate PM
-      loop
+    Note right of PM: Project Setting
+    activate PM
+    loop
         PM->>PM: Dataset Selection
         PM->>PM: Deploy Target Selection
-       end
-    end 
+    end
 
     %% ====================
     %% 1. Base Model Select
@@ -204,23 +194,20 @@ sequenceDiagram
     end
 
     alt Base Model Select: Fail
-        rect rgba(255, 69, 0, 1) %% OrangeRed
-          break When Base Model Select fails
-             BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="failed")
-          end
-        Note right of BMS: Workflow Fails at Base Model Select
+        break When Base Model Select fails
+         BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="failed")
         end
+        Note right of BMS: Workflow Fails at Base Model Select
 
     else Base Model Select: Success
-        rect rgba(144, 238, 144, 0.3) %% LightGreen
-          BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="success")
-          deactivate BMS
-        end
+        BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="success")
+        deactivate BMS
 
         %% ====================
         %% 2. AutoNN
         %% ====================
         Note over PM, ANN: Start AutoNN
+
         PM->>ANN: start(user_id=uid, prj_id=pid) 
         ANN-->>PM: HTTP response with "starting"
         activate ANN
@@ -228,21 +215,19 @@ sequenceDiagram
         loop Every heartbeat period in Project Manager
             PM->>ANN: status_request(user_id=uid, project_id=pid)
             ANN-->>PM: HTTP response 200 OK with text/plain "running"
-        end
+        end %% end of loop
 
         alt AutoNN Fail
-            rect rgba(255, 69, 0, 0.3) %% OrangeRed
-              break When AutoNN fails
-                 ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="failed")
+            break When AutoNN fails
+                ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="failed")
             end
+
             Note right of PM: Workflow Fails at AutoNN
-        end
 
         else AutoNN Success
-            rect rgba(144, 238, 144, 0.3) %% LightGreen
-              ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
-              deactivate ANN
-            end
+            ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
+
+            deactivate ANN
  
             Note over PM, Vis2Code: Optionally, User can modify the AutoNN's output NN model with Visualizer.
 
@@ -250,8 +235,10 @@ sequenceDiagram
             %% 3. Code Gen
             %% ====================
             Note over PM, CG: Start Code Gen
+
             PM->>CG: start(user_id, prj_id)  
             CG-->>PM: HTTP response with "starting"
+
             activate CG
 
             loop Every heartbeat period in Project Manager
@@ -260,29 +247,30 @@ sequenceDiagram
             end
    
             alt Code Gen Fail
-                rect rgba(255, 69, 0, 0.3) %% OrangeRed
-                  break When Code Gen fails
+                break When Code Gen fails
                     CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="failed")
+
                     Note right of PM: Workflow Fails at Code Gen
-                  end
                 end
 
             else Code Gen Success
-                rect rgba(144, 238, 144, 0.3) %% LightGreen
-                  CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
-                  deactivate CG
-                end
+                CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
+
+                deactivate CG
 
                 %% ====================
                 %% 4. Deployment
                 %% ====================
                 alt Cloud Deployment 
+
                     %% ====================
                     %% 4.1 Cloud Deployment
                     %% ====================
                     Note over PM, CD: Start Cloud Deployment
+
                     PM->>CD: start(user_id, prj_id)  
                     CD-->>PM: HTTP response with "starting"
+
                     activate CD
 
                     loop Every heartbeat period in Project Manager
@@ -291,19 +279,19 @@ sequenceDiagram
                     end  %% end of loop
             
                     alt Cloud Deployment Fail
-                        rect rgba(255, 69, 0, 0.3) %% OrangeRed
-                            break When Cloud Deployment Fails
-                                CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="failed")
-                                Note right of PM: Workflow Fails at Cloud Deployment
-                            end %% end of break
-                        end %% end of rect
+                        break When Cloud Deployment Fails
+                            CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="failed")
+
+                            Note right of PM: Workflow Fails at Cloud Deployment
+                        end %% end of break
 
                     else Cloud Deployment Success
-                        rect rgba(144, 238, 144, 0.3) %% LightGreen
-                            CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
-                            deactivate CD
-                        end %% end of rect
-                    end %% end of alt else   \
+                        CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
+
+                        deactivate CD
+
+                    end %% end of alt Cloud Deployment Fail/Success
+
                     Note right of PM: Complete Workflow         
                 
                 else OnDevice Deployment
@@ -311,8 +299,10 @@ sequenceDiagram
                     %% 4.2 OnDevice Deployment
                     %% ====================
                     Note over PM, OD: Start OnDevice Deployment
+
                     PM->>OD: start(user_id, prj_id)  
                     OD-->>PM: HTTP response with "starting"
+
                     activate OD
 
                     loop Every heartbeat period in Project Manager
@@ -321,27 +311,27 @@ sequenceDiagram
                     end  %% end of loop
             
                     alt OnDevice Deployment Fail
-                        rect rgba(255, 69, 0, 0.3) %% OrangeRed
-                            break When Cloud Deployment Fails
-                                OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="failed")
-                                Note right of PM: Workflow Fails at OnDevice Deployment
-                            end %% end of break
-                        end %% end of rect
-                    
+                        break When Cloud Deployment Fails
+                            OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="failed")
+
+                            Note right of PM: Workflow Fails at OnDevice Deployment
+                        end %% end of break
+
                     else OnDevice Deployment Success
-                        rect rgba(144, 238, 144, 0.3) %% LightGreen
-                            OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
-                            deactivate OD
-                        end %% end of rect
+
+                        OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
+                        deactivate OD
 
                         Note right of PM: Complete Workflow
-                        deactivate PM
 
                     end %% end of alt else for OnDevice Deployment Fail/Success             
 
                 end %% end of alt else for Cloud/On-Device Deployment
-            end %% end of alt else for Code Gen Fail/Success
-        end
-    end
+
+          end %% end of alt else for Code Gen Fail/Success
+
+      end %% end of alt else for AutoNN Fail/Success
+
+    end %%  end of alt else for BMS
 ```
 > Above sequence diagram was prepared with [mermaid](https://mermaid-js.github.io/mermaid/#/) using [Mermaid Online Editor](https://mermaid.live/edit)
