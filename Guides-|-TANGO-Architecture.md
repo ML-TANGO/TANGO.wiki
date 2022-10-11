@@ -286,7 +286,7 @@ sequenceDiagram
                     %% Code Gen Success
 
                     rect rgba(173, 255,47, 0.7) 
-                        Note right of CG: Code Gen Successfully Successfully Completes!
+                        Note right of CG: Code Gen Successfully Completes!
                         CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
                         Note right of PM: Code Gen Completes, Continue to Deployment
                         deactivate CG
