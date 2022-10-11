@@ -127,22 +127,26 @@ sequenceDiagram
       Note right of DC : Build Container Images for TANGO           
     end 
 
+    Note over DC, OD: TANGO Containers Instance Creation
     loop TANGO Container Instance Creation
       Note right of DC : Start/Run Service Containers for TANGO 
-      DC->>PM : Project Manager
-      DC->>LB : Labelling
-      DC->>BMS : Base Model Selector
-      DC->>ANN : AutoNN   
-      DC->>Vis2Code : Vis2Code        
-      DC->>CG : Code Gen
-      DC->>CD : Cloud Deploy
-      DC->>OD : OnDevice Deploy
+      DC->>PM : docker run Project Manager
+      DC->>LB : docker run Labelling
+      DC->>BMS : docker run Base Model Selector
+      DC->>ANN : docker run AutoNN   
+      DC->>Vis2Code : docker run Vis2Code        
+      DC->>CG : docker run Code Gen
+      DC->>CD : docker run Cloud Deploy
+      DC->>OD : docker OnDevice Deploy
     end 
 
     deactivate DC
 
+    Note over PM, OD: Service Containers Readiness Check
+
+    activate PM
+
     loop Member Container Readiness Check
-        activate PM
         PM ->> LB : status_request(user_id="", project_id="")
         LB-->>PM: HTTP response 200 OK with text/plain "ready"
 
@@ -174,16 +178,16 @@ sequenceDiagram
     end
 
     Note right of PM: Project Setting
-    activate PM
     loop
         PM->>PM: Dataset Selection
         PM->>PM: Deploy Target Selection
     end
 
+    Note over PM, OD: TANGO Workflow based-on Project Settings
     %% ====================
     %% 1. Base Model Select
     %% ====================
-    Note over PM, BMS: Start Base Model Select
+    Note over PM, BMS: 1. Base Model Select
     PM->>BMS: start(user_id=uid, prj_id=pid) 
     BMS-->>PM: HTTP response with "starting"
     activate BMS
@@ -206,7 +210,7 @@ sequenceDiagram
         %% ====================
         %% 2. AutoNN
         %% ====================
-        Note over PM, ANN: Start AutoNN
+        Note over PM, ANN: 2. AutoNN
 
         PM->>ANN: start(user_id=uid, prj_id=pid) 
         ANN-->>PM: HTTP response with "starting"
@@ -234,7 +238,7 @@ sequenceDiagram
             %% ====================
             %% 3. Code Gen
             %% ====================
-            Note over PM, CG: Start Code Gen
+            Note over PM, CG: 3. Code Gen
 
             PM->>CG: start(user_id, prj_id)  
             CG-->>PM: HTTP response with "starting"
@@ -266,7 +270,7 @@ sequenceDiagram
                     %% ====================
                     %% 4.1 Cloud Deployment
                     %% ====================
-                    Note over PM, CD: Start Cloud Deployment
+                    Note over PM, CD: 4.1 Cloud Deployment
 
                     PM->>CD: start(user_id, prj_id)  
                     CD-->>PM: HTTP response with "starting"
@@ -298,7 +302,7 @@ sequenceDiagram
                     %% ====================
                     %% 4.2 OnDevice Deployment
                     %% ====================
-                    Note over PM, OD: Start OnDevice Deployment
+                    Note over PM, OD: 4.2 Start OnDevice Deployment
 
                     PM->>OD: start(user_id, prj_id)  
                     OD-->>PM: HTTP response with "starting"
