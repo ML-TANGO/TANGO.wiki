@@ -123,13 +123,13 @@ sequenceDiagram
     
     activate DC
 
-    rect rgba(255, 255, 224, 1.0) %% LightYellow
+    rect rgba(255, 255, 224, 0.3) %% LightYellow
         loop TAGO contain image build
            Note right of DC : Build Container Images for TANGO           
         end 
     end 
 
-    rect rgba(255, 255, 224, 1.0) %% LightYellow
+    rect rgba(255, 255, 224, 0.3) %% LightYellow
       loop TAGO container creation
         Note right of DC : Start/Run Service Containers for TANGO 
         DC->>PM : Project Manager
@@ -145,7 +145,7 @@ sequenceDiagram
 
     deactivate DC
 
-    rect rgba(255, 255, 224, 1.0) %% LightYellow
+    rect rgba(255, 255, 224, 0.3) %% LightYellow
       opt Member Container Readiness Check
          activate PM
          PM ->> LB : status_request(user_id="", project_id="")
@@ -173,7 +173,7 @@ sequenceDiagram
     end 
 
 
-    rect rgba(173, 255, 47, 1) %% GreenYellow
+    rect rgba(173, 255, 47, 0.3) %% GreenYellow
       opt Dataset Preparation
          activate LB
          Note right of LB: User defined Dataset labelling
@@ -181,7 +181,7 @@ sequenceDiagram
       end
     end 
 
-    rect rgba(173, 255, 47, 1) %% GreenYellow
+    rect rgba(173, 255, 47, 0.3) %% GreenYellow
       Note right of PM: Project Setting
       activate PM
       loop
@@ -212,7 +212,7 @@ sequenceDiagram
         end
 
     else Base Model Select: Success
-        rect rgba(144, 238, 144, 1) %% LightGreen
+        rect rgba(144, 238, 144, 0.3) %% LightGreen
           BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="success")
           deactivate BMS
         end
@@ -231,7 +231,7 @@ sequenceDiagram
         end
 
         alt AutoNN Fail
-            rect rgba(255, 69, 0, 1) %% OrangeRed
+            rect rgba(255, 69, 0, 0.3) %% OrangeRed
               break When AutoNN fails
                  ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="failed")
             end
@@ -239,7 +239,7 @@ sequenceDiagram
         end
 
         else AutoNN Success
-            rect rgba(144, 238, 144, 1) %% LightGreen
+            rect rgba(144, 238, 144, 0.3) %% LightGreen
               ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
               deactivate ANN
             end
@@ -260,7 +260,7 @@ sequenceDiagram
             end
    
             alt Code Gen Fail
-                rect rgba(255, 69, 0, 1) %% OrangeRed
+                rect rgba(255, 69, 0, 0.3) %% OrangeRed
                   break When Code Gen fails
                     CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="failed")
                     Note right of PM: Workflow Fails at Code Gen
@@ -268,7 +268,7 @@ sequenceDiagram
                 end
 
             else Code Gen Success
-                rect rgba(144, 238, 144, 1) %% LightGreen
+                rect rgba(144, 238, 144, 0.3) %% LightGreen
                   CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
                   deactivate CG
                 end
@@ -291,7 +291,7 @@ sequenceDiagram
                     end  %% end of loop
             
                     alt Cloud Deployment Fail
-                        rect rgba(255, 69, 0, 1) %% OrangeRed
+                        rect rgba(255, 69, 0, 0.3) %% OrangeRed
                             break When Cloud Deployment Fails
                                 CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="failed")
                                 Note right of PM: Workflow Fails at Cloud Deployment
@@ -299,7 +299,7 @@ sequenceDiagram
                         end %% end of rect
 
                     else Cloud Deployment Success
-                        rect rgba(144, 238, 144, 1) %% LightGreen
+                        rect rgba(144, 238, 144, 0.3) %% LightGreen
                             CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
                             deactivate CD
                         end %% end of rect
@@ -321,7 +321,7 @@ sequenceDiagram
                     end  %% end of loop
             
                     alt OnDevice Deployment Fail
-                        rect rgba(255, 69, 0, 1) %% OrangeRed
+                        rect rgba(255, 69, 0, 0.3) %% OrangeRed
                             break When Cloud Deployment Fails
                                 OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="failed")
                                 Note right of PM: Workflow Fails at OnDevice Deployment
@@ -329,7 +329,7 @@ sequenceDiagram
                         end %% end of rect
                     
                     else OnDevice Deployment Success
-                        rect rgba(144, 238, 144, 1) %% LightGreen
+                        rect rgba(144, 238, 144, 0.3) %% LightGreen
                             OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
                             deactivate OD
                         end %% end of rect
@@ -339,7 +339,7 @@ sequenceDiagram
 
                     end %% end of alt else for OnDevice Deployment Fail/Success             
 
-                end %% end of alt else for Cloude/OnDvice Deployment
+                end %% end of alt else for Cloud/On-Device Deployment
             end %% end of alt else for Code Gen Fail/Success
         end
     end
