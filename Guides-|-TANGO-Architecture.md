@@ -114,27 +114,28 @@ sequenceDiagram
     participant DC as Docker Compose
     participant PM as Project Manager
     participant LB as Labelling
+    participant MV as Vis2Code
     participant BMS as Base Model Select
     participant ANN as AutoNN
-    participant Vis2Code as Visualizer
     participant CG as Code Gen
     participant CD as Cloud Deploy
     participant OD as OnDevice Deploy
     
     activate DC
 
-    loop TANGO Container Image Build
-      Note right of DC : Build Container Images for TANGO           
+    %%TANGO Container Image Build
+    rect rgba(211, 211, 211, 0.3)
+      Note over DC : Build Container Images for TANGO           
     end 
 
     Note over DC, OD: TANGO Containers Instance Creation
-    loop TANGO Container Instance Creation
+    rect rgba(211, 211, 211, 0.3)
       Note right of DC : Start/Run Service Containers for TANGO 
       DC->>PM : docker run Project Manager
       DC->>LB : docker run Labelling
+      DC->>MV : docker run Vis2Code        
       DC->>BMS : docker run Base Model Selector
       DC->>ANN : docker run AutoNN   
-      DC->>Vis2Code : docker run Vis2Code        
       DC->>CG : docker run Code Gen
       DC->>CD : docker run Cloud Deploy
       DC->>OD : docker OnDevice Deploy
@@ -142,234 +143,284 @@ sequenceDiagram
 
     deactivate DC
 
-    Note over PM, OD: Service Containers Readiness Check
+    Note over PM, OD: TANGO Project Configuration
+    rect rgba(127, 255, 212, 0.3)
+      activate PM
+      rect rgba(211, 211, 211, 0.3)
+          Note right of PM: Member Containers Health Check
+          PM ->> LB : status_request(user_id="", project_id="")
+          LB-->>PM: HTTP response 200 OK with text/plain "ready"
 
-    activate PM
+          PM ->> MV : status_request(user_id="", project_id="")
+          MV-->>PM: HTTP response 200 OK with text/plain "ready"
 
-    loop Member Container Readiness Check
-        PM ->> LB : status_request(user_id="", project_id="")
-        LB-->>PM: HTTP response 200 OK with text/plain "ready"
+          PM ->> BMS : status_request(user_id="", project_id="")
+          BMS-->>PM: HTTP response 200 OK with text/plain "ready"
 
-        PM ->> BMS : status_request(user_id="", project_id="")
-        BMS-->>PM: HTTP response 200 OK with text/plain "ready"
+          PM ->> ANN : status_request(user_id="", project_id="")
+          ANN-->>PM: HTTP response 200 OK with text/plain "ready"
 
-        PM ->> ANN : status_request(user_id="", project_id="")
-        ANN-->>PM: HTTP response 200 OK with text/plain "ready"
+          PM ->> CG : status_request(user_id="", project_id="")
+          CG-->>PM: HTTP response 200 OK with text/plain "ready"
 
-        PM ->> Vis2Code : status_request(user_id="", project_id="")
-        Vis2Code-->>PM: HTTP response 200 OK with text/plain "ready"
+          PM ->> CD : status_request(user_id="", project_id="")
+          CD-->>PM: HTTP response 200 OK with text/plain "ready"
 
-        PM ->> CG : status_request(user_id="", project_id="")
-        CG-->>PM: HTTP response 200 OK with text/plain "ready"
-
-        PM ->> CD : status_request(user_id="", project_id="")
-        CD-->>PM: HTTP response 200 OK with text/plain "ready"
-
-        PM ->> OD : status_request(user_id="", project_id="")
-        OD-->>PM: HTTP response 200 OK with text/plain "ready"
-
-    end
+          PM ->> OD : status_request(user_id="", project_id="")
+          OD-->>PM: HTTP response 200 OK with text/plain "ready"
+      end
 
 
-    opt Dataset Preparation
-         activate LB
-         Note right of LB: User defined Dataset labelling
-         deactivate LB
-    end
+      Note right of PM: Project Creation: Dataset and Target Configuration
 
-    Note right of PM: Project Setting
-    loop
-        Note over PM: Dataset Selection 
-        PM->>PM: 
-
-        Note over PM: Target Selection 
-        PM->>PM: 
-    end
-
-    Note over PM, OD: TANGO Workflow based-on Project Settings
-    %% ====================
-    %% 1. Base Model Select
-    %% ====================
-    Note over PM, BMS: 1. Base Model Select
-    PM->>BMS: start(user_id=uid, prj_id=pid) 
-    BMS-->>PM: HTTP response with "starting"
-    activate BMS
-
-    loop Every heartbeat period in Project Manager
-        PM->>BMS: status_request(user_id=uid, project_id=pid)
-        BMS-->>PM: HTTP response 200 OK with text/plain "running"
-    end
-
-    alt 
-        %% Base Model Select Fail
-        rect rgba(255, 95, 71, 0.7) 
-          break When Base Model Select Fails
-          BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="failed")
-          end
-          Note right of BMS: Base Model Select Fails
+      rect rgba(211, 211, 211, 0.3)
+        opt Dataset Preparation
+            activate LB
+            Note right of LB: User defined Dataset labelling
+            deactivate LB
         end
 
-        Note right of PM: Workflow Fails at AutoNN
+        loop
+            Note over PM: Dataset Selection 
+            PM->>PM: 
 
-    else 
-        %% Base Model Select Success
-        rect rgba(173, 255,47, 0.7) 
-            Note right of BMS: Base Model Successfully Completes!
-            BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="success")
-            Note right of PM: Base Model Select Completes, Continue to AutoNN
-            deactivate BMS
-
-            %% ====================
-            %% 2. AutoNN
-            %% ====================
-        Note over PM, ANN: 2. AutoNN
+            Note over PM: Target Selection 
+            PM->>PM: 
         end
+      end  %% of rect rgba
+    end %% of Project Creation rect rgba(255, 95, 71, 0.7) 
 
-        PM->>ANN: start(user_id=uid, prj_id=pid) 
-        ANN-->>PM: HTTP response with "starting"
-        activate ANN
+    rect rgba(0, 255, 255, 0.3) 
+      Note over PM, OD: TANGO Workflow based-on Project Settings
+      %% ====================
+      %% 1. Base Model Select
+      %% ====================
+      Note over PM, BMS: 1. Base Model Select
+      PM->>BMS: start(user_id=uid, prj_id=pid) 
+      BMS-->>PM: HTTP response with "starting"
+      activate BMS
 
+      rect rgba(211, 211, 211, 0.3)
         loop Every heartbeat period in Project Manager
-            PM->>ANN: status_request(user_id=uid, project_id=pid)
-            ANN-->>PM: HTTP response 200 OK with text/plain "running"
-        end %% end of loop
+            PM->>BMS: status_request(user_id=uid, project_id=pid)
+            BMS-->>PM: HTTP response 200 OK with text/plain "running"
+        end
+      end 
 
-        alt 
-            %% AutoNN Fail
-            rect rgba(255, 95, 71, 0.7) 
-              break When AutoNN Fails
-                  ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="failed")
-              end
-              Note right of ANN: AutoNN Fails
+      alt Base Model Select Service Fail
+          %% Base Model Select Fail
+          rect rgba(255, 95, 71, 0.7) 
+            break When Base Model Select Fails
+            Note over BMS: Base Model Select Fails
+            BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="failed")
             end
+          end
 
-            Note right of PM: Workflow Fails at AutoNN
+          Note right of PM: Workflow Fails at AutoNN
 
-        else 
-            %% AutoNN Success
-            rect rgba(173, 255,47, 0.7) 
-                Note right of ANN: AutoNN Successfully Completes!
-                ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
-                Note right of PM: AutoNN Completes, Continue to Code Gen
-                deactivate ANN
+      else Base Model Select Success
+          %% Base Model Select Success
+          rect rgba(173, 255,47, 0.7) 
+              Note over BMS: Base Model Select Success
+              BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="success")
+              Note right of PM: Base Model Select Completes, Continue to directly AutoNN or via Visualizer
+          end
+
+
+         deactivate BMS
  
-                Note over PM, Vis2Code: Optionally, User can modify the AutoNN's output NN model with Visualizer.
+         %% ======================================
+         %% Optional: Base Model Customization
+         %% ======================================
+         rect rgba(0, 206, 209, 0.3)
+            Note over PM, MV: Optional: Base Model Customization 
+            PM->>MV: start(user_id=uid, prj_id=pid) 
+            MV-->>PM: HTTP response with "starting"
 
-                %% ====================
-                %% 3. Code Gen
-                %% ====================
-                Note over PM, CG: 3. Code Gen
+            rect rgba(211, 211, 211, 0.3)
+                    activate MV
+                    rect rgba(211, 211, 211, 0.3)
+                        loop Every heartbeat period in Project Manager
+                            Note over MV: Base Model Customization
+                            MV->>MV: 
+                            PM->>MV: status_request(user_id=uid, project_id=pid)
+                            MV-->>PM: HTTP response 200 OK with text/plain "running"
+                        end %% loop
+                    end %% rect
+            end %% rect
+
+            rect rgba(255, 95, 71, 0.7) 
+                Note over MV: Base Model Customization Fail
+                MV->>PM:status_report(container_id="vis2code", user_id=uid, project_id=pid, result="fail")
             end
+            Note right of PM: Workflow Fail at Base Model Customization
 
-                PM->>CG: start(user_id, prj_id)  
-                CG-->>PM: HTTP response with "starting"
+            rect rgba(173, 255,47, 0.7) 
+                Note over MV: Base Model Customization Complete
+                MV->>PM:status_report(container_id="vis2code", user_id=uid, project_id=pid, result="success")
+            end
+            Note right of PM: Base Model Customization Completes, Continue to AutoNN
 
-                activate CG
+         end %% rect for Optional: Base Model Customization
+          
 
-                loop Every heartbeat period in Project Manager
-                    PM->>CG: status_request(user_id=uid, project_id=pid)
-                    CG-->>PM: HTTP response 200 OK with text/plain "running"
+          %% ====================
+          %% 2. AutoNN
+          %% ====================
+          Note over PM, ANN: 2. AutoNN
+
+          PM->>ANN: start(user_id=uid, prj_id=pid) 
+          ANN-->>PM: HTTP response with "starting"
+          activate ANN
+
+          rect rgba(211, 211, 211, 0.3)
+            loop Every heartbeat period in Project Manager
+                PM->>ANN: status_request(user_id=uid, project_id=pid)
+                ANN-->>PM: HTTP response 200 OK with text/plain "running"
+            end %% end of loop
+          end
+
+          alt AutoNN Fail
+              %% AutoNN Fail
+              rect rgba(255, 95, 71, 0.7) 
+                break When AutoNN Fails
+                    Note over ANN: AutoNN Fail
+                    ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="failed")
                 end
-   
-                alt 
-                    %% Code Gen Fails
-                    rect rgba(255, 95, 71, 0.7) 
-                        break When Code Gen Fails
-                            CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="failed")
-                        end
-                        Note right of CG: Code Gen Fails
-                    end
+              end
 
-                    Note right of PM: Workflow Fails at Code Gen
+              Note right of PM: Workflow Fails at AutoNN
 
-                else 
-                    %% Code Gen Success
+          else AutoNN Success
+              %% AutoNN Success
+              rect rgba(173, 255,47, 0.7) 
+                  Note over ANN: AutoNN Success
+                  ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
+                  deactivate ANN
+              end 
+              Note right of PM: AutoNN Completes, Continue to Code Gen
 
-                    rect rgba(173, 255,47, 0.7) 
-                        Note right of CG: Code Gen Successfully Completes!
-                        CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
-                        Note right of PM: Code Gen Completes, Continue to Deployment
-                        deactivate CG
+              %% ====================
+              %% 3. Code Gen
+              %% ====================
+              Note over PM, CG: 3. Code Gen
 
-                        %% ====================
-                        %% 4. Deployment
-                        %% ====================
-                        Note over PM, OD: 4. Deployment
-                    end 
-                            alt  
-                                %% ====================
-                                %% 4.1 Cloud Deployment
-                                %% ====================
-                                Note over PM, CD: 4.1 Cloud Deployment
+              PM->>CG: start(user_id, prj_id)  
+              CG-->>PM: HTTP response with "starting"
 
-                                PM->>CD: start(user_id, prj_id)  
-                                CD-->>PM: HTTP response with "starting"
+              activate CG
 
-                                activate CD
+              rect rgba(211, 211, 211, 0.3)
+                  loop Every heartbeat period in Project Manager
+                      PM->>CG: status_request(user_id=uid, project_id=pid)
+                      CG-->>PM: HTTP response 200 OK with text/plain "running"
+                  end
+              end
+    
+              alt Code Gen Fails
+                  %% Code Gen Fails
+                  rect rgba(255, 95, 71, 0.7) 
+                      break When Code Gen Fails
+                          Note over CG: Code Gen Fail
+                          CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="failed")
+                      end
+                  end
 
-                                loop Every heartbeat period in Project Manager
-                                    PM->>CD: status_request(user_id=uid, project_id=pid)
-                                    CD-->>PM: HTTP response 200 OK with text/plain "running"
-                                end  %% end of loop
-              
-                                alt Cloud Deployment Fail
-                                    rect rgba(255, 95, 71, 0.7) 
-                                        break When Cloud Deployment Fails
-                                            CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="failed")
-                                        end %% end of break
-                                        Note right of CD: Cloud Deployment Fails
-                                    end %% of rect
+                  Note right of PM: Workflow Fails at Code Gen
 
-                                    Note right of PM: Workflow Fails at Cloud Deployment
+              else Code Gen Success
+                  %% Code Gen Success
 
-                                else Cloud Deployment Success
-                                    rect rgba(173, 255,47, 0.7) 
-                                        Note right of CD: Cloud Deployment Successfully Completes!
-                                        CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
-                                        deactivate CD
-                                    end %% end of rec
-                                end %% end of alt Cloud Deployment Fail/Success
+                  rect rgba(173, 255,47, 0.7) 
+                      Note over CG: Code Gen Success
+                      CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
+                      deactivate CG
+                  end 
+                      Note right of PM: Code Gen Completes, Continue to Deployment
 
-                                Note right of PM: Complete Workflow         
-                            else OnDevice Deployment
-                                %% ====================
-                                %% 4.2 OnDevice Deployment
-                                %% ====================
-                                Note over PM, OD: 4.2 Start OnDevice Deployment
-                                PM->>OD: start(user_id, prj_id)  
-                                OD-->>PM: HTTP response with "starting"
-                                activate OD
+                  %% ====================
+                  %% 4. Deployment
+                  %% ====================
+                  Note over PM, OD: 4. Deployment
 
-                                loop Every heartbeat period in Project Manager
-                                    PM->>OD: status_request(user_id=uid, project_id=pid)
-                                    OD-->>PM: HTTP response 200 OK with text/plain "running"
-                                end  %% end of loop
-              
-                                alt 
-                                    %% OnDevice Deployment Fail
-                                    rect rgba(255, 95, 71, 0.7) 
-                                        break When Cloud Deployment Fails
-                                            Note right of OD: OnDevice Deployment Fails.
-                                            OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="failed")
-                                        end %% end of break
-                                    end %% end of rect
-                                    Note right of PM: Workflow Fails at OnDevice Deployment
+                  alt Deployment to Cloud Target
+                      %% ====================
+                      %% 4.1 Cloud Deployment
+                      %% ====================
+                      Note over PM, CD: 4.1 Cloud Deployment
+                      PM->>CD: start(user_id, prj_id)  
+                      CD-->>PM: HTTP response with "starting"
 
-                               else 
-                                   %% OnDevice Deployment Success
-                                   rect rgba(173, 255,47, 0.7) 
-                                       Note right of OD: OnDevice Deployment Successfully Completes!
-                                       OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
-                                       deactivate OD
-                                  end 
-                                  Note right of PM: Complete Workflow
+                      activate CD
 
-                               end %% end of alt else for OnDevice Deployment Fail/Success             
+                      rect rgba(211, 211, 211, 0.3)
+                          loop Every heartbeat period in Project Manager
+                              PM->>CD: status_request(user_id=uid, project_id=pid)
+                              CD-->>PM: HTTP response 200 OK with text/plain "running"
+                          end  %% end of loop
+                      end
+                
+                      alt Cloud Deployment Fail
+                          %% Cloud Deployment Fail
+                          rect rgba(255, 95, 71, 0.7) 
+                              break When Cloud Deployment Fail
+                                  Note over CD: Cloud Deployment Fails
+                                  CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="failed")
+                              end %% end of break
+                          end %% of rect
+                          Note right of PM: Workflow Fails at Cloud Deployment
+                      else Cloud Deployment Success
+                          %% Cloud Deployment Success
+                          rect rgba(173, 255,47, 0.7) 
+                              Note over CD: Cloud Deployment Success
+                              CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
+                              deactivate CD
+                          end %% end of rec
+                      end %% end of alt Cloud Deployment Fail/Success
+                      Note right of PM: Complete Workflow         
+                  else Deployment to OnDevice Target
+                      %% ====================
+                      %% 4.2 OnDevice Deployment
+                      %% ====================
+                      Note over PM, OD: 4.2 Start OnDevice Deployment
+                      PM->>OD: start(user_id, prj_id)  
+                      OD-->>PM: HTTP response with "starting"
+                      activate OD
 
-                             end %% end of alt else for Cloud/On-Device Deployment
+                      rect rgba(211, 211, 211, 0.3)
+                          loop Every heartbeat period in Project Manager
+                              PM->>OD: status_request(user_id=uid, project_id=pid)
+                              OD-->>PM: HTTP response 200 OK with text/plain "running"
+                          end  %% end of loop
+                      end
+                
+                      alt OnDevice Deployment Fail
+                          %% OnDevice Deployment Fail
+                          rect rgba(255, 95, 71, 0.7) 
+                              break When Cloud Deployment Fails
+                                  Note over OD: OnDevice Deployment Fail
+                                  OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="failed")
+                              end %% end of break
+                          end %% end of rect
 
-                end %% end of alt else for Code Gen Fail/Success
-        end %% end of alt else for AutoNN Fail/Success
-    end %%  end of alt else for BMS
+                          Note right of PM: Workflow Fails at OnDevice Deployment
+
+                      else OnDevice Deployment Success
+                          %% OnDevice Deployment Success
+                          rect rgba(173, 255,47, 0.7) 
+                              Note over OD: OnDevice Deployment Successfully Completes!
+                              OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
+                              deactivate OD
+                          end 
+
+                          Note right of PM: Complete Workflow
+                      end %% end of alt else for OnDevice Deployment Fail/Success             
+
+                  end %% end of alt else for Cloud/On-Device Deployment
+
+              end %% end of alt else for Code Gen Fail/Success
+          end %% end of alt else for AutoNN Fail/Success
+      end %%  end of alt else for BMS
+    end %% TANGO Workflow rect rgba(0, 255, 255, 0.3) 
 ```
 > Above sequence diagram was prepared with [mermaid](https://mermaid-js.github.io/mermaid/#/) using [Mermaid Online Editor](https://mermaid.live/edit)
