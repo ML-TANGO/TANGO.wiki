@@ -214,8 +214,9 @@ sequenceDiagram
     else 
         %% Base Model Select Success
         rect rgba(173, 255,47, 0.7) 
+            Note right of BMS: Base Model Successfully Completes!
             BMS->>PM:status_report(container_id="bms", user_id=uid, project_id=pid, result="success")
-            Note right of BMS: Base Model Select Completes, Continue to AutoNN
+            Note right of PM: Base Model Select Completes, Continue to AutoNN
             deactivate BMS
 
             %% ====================
@@ -247,8 +248,9 @@ sequenceDiagram
         else 
             %% AutoNN Success
             rect rgba(173, 255,47, 0.7) 
+                Note right of ANN: AutoNN Successfully Completes!
                 ANN->>PM:status_report(container_id="autonn", user_id=uid, project_id=pid, result="success")
-                Note right of ANN: AutoNN Completes, Continue to Code Gen
+                Note right of PM: AutoNN Completes, Continue to Code Gen
                 deactivate ANN
  
                 Note over PM, Vis2Code: Optionally, User can modify the AutoNN's output NN model with Visualizer.
@@ -284,8 +286,9 @@ sequenceDiagram
                     %% Code Gen Success
 
                     rect rgba(173, 255,47, 0.7) 
+                        Note right of CG: Code Gen Successfully Successfully Completes!
                         CG->>PM:status_report(container_id="code_gen", user_id=uid, project_id=pid, result="success")
-                        Note right of CG: Code Gen Completes, Continue to Deployment
+                        Note right of PM: Code Gen Completes, Continue to Deployment
                         deactivate CG
 
                         %% ====================
@@ -321,6 +324,7 @@ sequenceDiagram
 
                                 else Cloud Deployment Success
                                     rect rgba(173, 255,47, 0.7) 
+                                        Note right of CD: Cloud Deployment Successfully Completes!
                                         CD->>PM:status_report(container_id="cloud_deployment", user_id=uid, project_id=pid, result="success")
                                         deactivate CD
                                     end %% end of rec
@@ -345,19 +349,20 @@ sequenceDiagram
                                     %% OnDevice Deployment Fail
                                     rect rgba(255, 95, 71, 0.7) 
                                         break When Cloud Deployment Fails
+                                            Note right of OD: OnDevice Deployment Fails.
                                             OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="failed")
-                                            Note right of PM: Workflow Fails at OnDevice Deployment
                                         end %% end of break
                                     end %% end of rect
+                                    Note right of PM: Workflow Fails at OnDevice Deployment
 
                                else 
                                    %% OnDevice Deployment Success
                                    rect rgba(173, 255,47, 0.7) 
+                                       Note right of OD: OnDevice Deployment Successfully Completes!
                                        OD->>PM:status_report(container_id="ondevice_deployment", user_id=uid, project_id=pid, result="success")
                                        deactivate OD
-
-                                       Note right of PM: Complete Workflow
                                   end 
+                                  Note right of PM: Complete Workflow
 
                                end %% end of alt else for OnDevice Deployment Fail/Success             
 
