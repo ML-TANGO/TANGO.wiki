@@ -63,7 +63,8 @@ flowchart TB
      P1[Service Container Readiness Check]
      P2[Project Configuration]
      P1 --> P2
-     P2 --> P21[Dataset Select] & P22[Target Select] --> P3[Save Project]
+     P2 --> P21[Dataset Select] & P22[Target Select] --> P3[Workflow Configuration]
+     P3 --> P4[Save Project]
    end
    
    S([Start]) --> P1
@@ -71,7 +72,7 @@ flowchart TB
    subgraph W[TANGO Workflow]
      
      subgraph BMS[Base Model Select]
-       P3 --> W1[1. Base Model Select]
+       P4 --> W1[1. Base Model Select]
      end
 
      W1 --> C{Customize NN?}
