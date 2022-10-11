@@ -114,8 +114,8 @@ sequenceDiagram
     participant DC as Docker Compose
     participant PM as Project Manager
     participant LB as Labelling
-    participant MV as Vis2Code
     participant BMS as Base Model Select
+    participant MV as Vis2Code
     participant ANN as AutoNN
     participant CG as Code Gen
     participant CD as Cloud Deploy
@@ -133,8 +133,8 @@ sequenceDiagram
       Note right of DC : Start/Run Service Containers for TANGO 
       DC->>PM : docker run Project Manager
       DC->>LB : docker run Labelling
-      DC->>MV : docker run Vis2Code        
       DC->>BMS : docker run Base Model Selector
+      DC->>MV : docker run Vis2Code        
       DC->>ANN : docker run AutoNN   
       DC->>CG : docker run Code Gen
       DC->>CD : docker run Cloud Deploy
