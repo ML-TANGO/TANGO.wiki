@@ -1,6 +1,6 @@
 # Rest API Guides
 
-In TANGO, there are two types of container.
+In TANGO, there are two types of containers.
 * Main container : `Project Manager`, which makes the other containers start and stop, as well as coordinates them to proceed workflow.
 * Member container: All containers except for `Project Manager`, which perform specific task in whole workflow.
 
@@ -23,7 +23,7 @@ classDiagram
 ```
 
 
-Containers should implement the following core Rest APIs for other containers calls;
+Containers should implement the following core Rest APIs for other container calls;
 
 | Container Type | Rest API exposed to other containers |
 |:---------------|:----------|
@@ -36,9 +36,9 @@ Containers should implement the following core Rest APIs for other containers ca
 
 ## Rest APIs provided by the Project Manager
 
-As a whole workflow coordinator, the Project Manager should expose following API for member containers that report their task status using following `status_report()` function when their tasks was finished;
+As a whole workflow coordinator, the Project Manager should expose the following APIs for member containers that report their task status using following `status_report()` function when their tasks was finished;
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 ```HTML
 http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/?status_report&
   container_id=<container_id>&
@@ -52,9 +52,9 @@ http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/?status_report&
 status_report(container_id=<container_id>, user_id=<user_id>, project_id=<project_id>, status=<status>)
 ```
 
-* `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+* `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
 * `<PROJECT_MANAGER_PORT>` is port number associated with the Project Manager(e.g, 8085)
-  * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
+  * refer to [Container Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 
 The Project Manager Container should respond with the HTTP response message
 
@@ -88,7 +88,7 @@ All member containers should expose following core APIs for Project Manager to s
 
 Equivalent route when it used for HTTP GET/POST from Project Manager;
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?start&
   user_id=<user_id>&
@@ -100,9 +100,9 @@ http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?start&
 start(project_id=<project_id>, user_id=<user_id>)
 ```
 
-* `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
-* `<MEMBER_CONTAINER_PORT>`: port number associated with the correspoding Member Container
-  * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
+* `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+* `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding Member Container
+  * refer to [Container Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 
 > **`user_id`**, **`project_id`** indicate the project user's ID and project ID respectively.
 
@@ -112,7 +112,7 @@ The Member Container should respond with the HTTP response message
 * 200 OK with `'Content-Type' / 'text/plain'="starting"`,  when it start it's task successfully.
 * 200 OK with `'Content-Type' / 'text/plain'="error"` ,  when it did not start it's task.
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?stop&
@@ -124,19 +124,19 @@ http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?stop&
 ```
 stop(project_id=<project_id>, user_id=<user_id>)
 ```
-* `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
-* `<MEMBER_CONTAINER_PORT>`: port number associated with the correspoding Member Container
-  * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
+* `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+* `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding Member Container
+  * refer to [Container Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 
 > **`user_id`**, **`project_id`** indicate the project user's ID and project ID respectively.
 
-The Project Manager calls `stop()` exposed by member container in order to enforcely make the member container stop its task.
+The Project Manager calls `stop()` exposed by member container in order to compulsively make the member container stop its task.
 
 The Member Container should respond with the HTTP response message
 * 200 OK with `'Content-Type' / 'text/plain'="finished"`,  when it stops it's task successfully.
 * 200 OK with `'Content-Type' / 'text/plain'="error"` ,  when it did not stop it's task.
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?status_request&
@@ -148,9 +148,9 @@ http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?status_request&
 ```
 status_request(project_id=<project_id>, user_id=<user_id>)
 ```
-* `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
-* `<MEMBER_CONTAINER_PORT>`: port number associated with the correspoding Member Container
-  * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
+* `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+* `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding Member Container
+  * refer to [Container Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 > **`user_id`**, **`project_id`** indicate the project user's ID and project ID respectively.
 > **`user_id`**, **`project_id`** can be set as empty string (`""`), if status_request() used for just member container `ready` status check.
 
