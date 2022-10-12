@@ -22,13 +22,13 @@ It is based on MSA (Mircro Service Architecture) technology, especially Docker c
 
 ## Containers in TANGO
 
-In TANGO, there are two types of container:
+In TANGO, there are two types of containers:
 * A Main Container : Project Manager, which makes other containers start or stop as well as coordinates them to proceed workflow.
 * One or More Member Containers: All containers except for Project Manager, which perform specific tasks in whole workflow.
 
 ### Main Container
 
-`Project Manager` container (after here, simply Project Manager) provides project configuration and execution of workflow defined int the project configuration for login user. Here, project means the TANGO project, which provide No code based automatic neural network model generation, based on the user's deployment target HW and dataset, and deployment to the designated target HW with optimized neural network model for AI applications.
+`Project Manager` container (after here, simply Project Manager) provides project configuration and execution of workflow defined in the project configuration for login user. Here, project means the TANGO project, which provide No code based automatic neural network model generation, based on the user's deployment target HW and dataset, and deployment to the designated target HW with optimized neural network model for AI applications.
 
 At **TANGO project creation phase**, users configure following information and save it.
 * Dataset: custom dataset or public dataset (e.g., [COCO dataset](https://cocodataset.org/#home) ).
