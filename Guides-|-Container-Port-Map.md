@@ -1,6 +1,6 @@
 # TANGO Containers Port Map
 
-As containers in TANGO share the IP address of Docker Host system, we use port number to identify the individual container. A specific containers in TANGO can be access with the port number for that container.
+As containers in TANGO share the IP address of Docker Host system, we use port numbers to identify the individual containers. A specific container in TANGO can be access with the port number for that container.
 
 As of 06 Oct. 2022, TANGO containers use ports as follows:
 

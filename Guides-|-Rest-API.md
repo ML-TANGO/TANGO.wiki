@@ -42,7 +42,7 @@ classDiagram
 
 ```
 
-Containers should implement the following core Rest APIs for other containers calls;
+Containers should implement the following core Rest APIs for other containers service;
 
 | Container Type | Rest API exposed to other containers |
 |:---------------|:----------|
@@ -57,7 +57,7 @@ Containers should implement the following core Rest APIs for other containers ca
 
 ## Core Rest APIs provided by the Project Manager
 
-As a whole workflow coordinator, the Project Manager should expose following API for member containers that report their task status using following `status_report()` function when their tasks was finished;
+As a whole workflow coordinator, the Project Manager should expose the following APIs for member containers that report their task status using following `status_report()` function when their tasks was finished;
 
 ```mermaid
 classDiagram
@@ -70,7 +70,7 @@ classDiagram
 ```
 ### status_report()
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 ```HTML
 http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/?status_report&
   container_id=<container_id>&
@@ -84,9 +84,9 @@ http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/?status_report&
 status_report(container_id=<container_id>, user_id=<user_id>, project_id=<project_id>, status=<status>)
 ```
 
-* `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+* `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
 * `<PROJECT_MANAGER_PORT>` is port number associated with the Project Manager(e.g, 8085)
-  * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
+  * refer to [Container Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 
 The Project Manager Container should respond with the HTTP response message
 
@@ -132,7 +132,7 @@ classDiagram
 
 The Project Manager will call `start()` exposed by member container in order to make the member container start its  task associated with `<project_id>` and `<user_id>`.
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?start&
   user_id=<user_id>&
@@ -159,7 +159,7 @@ start(project_id=<project_id>, user_id=<user_id>)
 
 The Project Manager will call `stop()` exposed by member container in order to enforce the member container stop its current task associated with `<project_id>` and `<user_id>`.
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?stop&
@@ -173,7 +173,7 @@ stop(project_id=<project_id>, user_id=<user_id>)
 ```
 
 > * `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
-> * `<MEMBER_CONTAINER_PORT>`: port number associated with the correspoding Member Container
+> * `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding Member Container
 >   * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 > * `<user_id>`, `project_id` indicate the associated project user's ID and project ID respectively for the task.
 
@@ -189,7 +189,7 @@ The Project Manager calls `status_request()` with following use cases;
 * periodically (defined by its internal frequency) calls `status_request(project_id=<project_id>, user_id=<user_id>)` exposed by member container in order to check the task status in the member container after call to `start(), or
 * instantly calls `status_request(project_id="", user_id="")` exposed by member container in order to check the container readiness check while project configuration phase before any calll to `start()`.
 
-**HTT GET Message calling from Member Containers.**
+**HTTP GET Message calling from Member Containers.**
 
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?status_request&
