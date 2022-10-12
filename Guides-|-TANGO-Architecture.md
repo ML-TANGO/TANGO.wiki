@@ -52,9 +52,9 @@ Currently, TANGO consists of following member containers;
 * `deploy` : deploys the generated code in `code_gen` on the specific target selected at project configuration
   * `deploy` consists of of `cloud_deploy` xor `ondevice_deploy`, which can be selected based on the user's choice on the target.
  
-## From TANGO Project Creation To Deployment onto Target Device
+## From TANGO Project Creation To Deployment onto Target Devices
 
-Following flowchart illustrate the whole process of TANGO from Project Creation to Deployment of Codes onto the Target Device
+The following flowchart illustrates the whole process of TANGO from Project Creation to Deployment of Codes onto the Target Devices.
 
 ```mermaid
 flowchart TB
@@ -107,7 +107,7 @@ flowchart TB
 
 ## Overall Control Flow in TANGO Project
 
-Following Sequence Diagram summarizes the overall control flow among containers within TANGO project.
+The following Sequence Diagram summarizes the overall control flow among containers within TANGO project.
 
 ```mermaid
 sequenceDiagram
