@@ -83,11 +83,7 @@ classDiagram
 
 **HTTP GET Message calling from Member Containers.**
 ```HTML
-http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/?status_report&
-  container_id=<container_id>&
-  user_id=<user_id>&
-  project_id=<project_id>&
-  status=<status>
+http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report&container_id=<container_id>&user_id=<user_id>project_id=<project_id>“status=<status>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -145,9 +141,7 @@ The *Leader Container* (`Project Manager`) will call `start()`, provided and exp
 
 **HTTP GET Message calling from Member Containers.**
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?start&
-  user_id=<user_id>&
-  project_id=<project_id>&
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start&user_id=<user_id>&project_id=<project_id>&
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -173,9 +167,7 @@ The *Leader Container* (`Project Manager`) will call `stop()`, provided and expo
 **HTTP GET Message calling from Member Containers.**
 
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?stop&
-  user_id=<user_id>&
-  project_id=<project_id>&
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop&user_id=<user_id>&project_id=<project_id>&
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -203,9 +195,7 @@ The *Leader Container* (`Project Manager`) wil calls `status_request()`, provide
 **HTTP GET Message calling from Member Containers.**
 
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/?status_request&
-  user_id=<user_id>&
-  project_id=<project_id>&
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request&user_id=<user_id>&project_id=<project_id>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
