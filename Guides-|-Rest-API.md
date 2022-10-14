@@ -81,9 +81,9 @@ classDiagram
 ```
 ### status_report()
 
-**HTTP GET Message calling from Member Containers.**
+**URI for HTTP GET Message calling from Member Containers.**
 ```HTML
-http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report&container_id=<container_id>&user_id=<user_id>project_id=<project_id>“status=<status>
+http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report&container_id=<container_id>&user_id=<user_id>project_id=<project_id>&status=<status>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -139,9 +139,9 @@ classDiagram
 
 The *Leader Container* (`Project Manager`) will call `start()`, provided and exposed by *Member Container*, to make the *Member Container* start its  task associated with `<project_id>` and `<user_id>`.
 
-**HTTP GET Message calling from Member Containers.**
+**URI HTTP GET Message calling from Member Containers.**
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start&user_id=<user_id>&project_id=<project_id>&
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start&user_id=<user_id>&project_id=<project_id>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -164,10 +164,10 @@ start(project_id=<project_id>, user_id=<user_id>)
 
 The *Leader Container* (`Project Manager`) will call `stop()`, provided and exposed by *Member Container*, in order to enforce the *Member Container* stop its current task associated with `<project_id>` and `<user_id>`.
 
-**HTTP GET Message calling from Member Containers.**
+**URI HTTP GET Message calling from Member Containers.**
 
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop&user_id=<user_id>&project_id=<project_id>&
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop&user_id=<user_id>&project_id=<project_id>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -192,7 +192,7 @@ The *Leader Container* (`Project Manager`) wil calls `status_request()`, provide
 * periodically (defined by its internal frequency) calls `status_request(project_id=<project_id>, user_id=<user_id>)`  in order to check the task status in the member container after call to `start(), or
 * instantly calls `status_request(project_id="", user_id="")` in order to check the container readiness check during its project configuration phase before any call to `start()`.
 
-**HTTP GET Message calling from Member Containers.**
+**URI HTTP GET Message calling from Member Containers.**
 
 ```HTML
 http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request&user_id=<user_id>&project_id=<project_id>
