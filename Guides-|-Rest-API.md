@@ -149,7 +149,7 @@ http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start&user_id=<user_id>&project_
 start(project_id=<project_id>, user_id=<user_id>)
 ```
 
-> * `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+> * `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
 > * `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding *Member Container*
 >   * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 > *  `<user_id>`, `project_id` indicate the associated project user's ID and project ID respectively for the task.
@@ -175,7 +175,7 @@ http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop&user_id=<user_id>&project_i
 stop(project_id=<project_id>, user_id=<user_id>)
 ```
 
-> * `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+> * `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
 > * `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding *Member Container*
 >   * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 > * `<user_id>`, `project_id` indicate the associated project user's ID and project ID respectively for the task.
@@ -202,7 +202,7 @@ http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request&user_id=<user_id>
 ```
 status_request(project_id=<project_id>, user_id=<user_id>)
 ```
-> * `<DCOKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
+> * `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
 > * `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding *Member Container*
 >   * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
 > `user_id`, `project_id` indicate the project user's ID and project ID respectively.
