@@ -100,8 +100,8 @@ http://<DOCKER_HOST_IP>:<CONTAINER_HOST_PORT>/command?arg1=val1&arg2=val2 ...
 
 **Note on API provider and consumer**  
 Don't confuse between API provider and API consumer.  For example, 
-* the main consumers of `status_report()`, provided by the *Leader Container* (i.e., `Project Manager`), are *Member Containers*.
-* Vice versa, the main consumer of `start(), stop()`, and `status_request`, provided by  *Member Containers*, is the *Leader Container* (i.e.,  `Project Manager`)
+* the main consumers of `status_report()`, provided by the *Leader Container* (i.e., *Project Manager*), are *Member Containers*.
+* Vice versa, the main consumer of `start()`, `stop()`, and `status_request()`, provided by  *Member Containers*, is the *Leader Container* (i.e.,  *Project Manager*)
 ----
 
 ## Core Rest APIs provided by the Project Manager
