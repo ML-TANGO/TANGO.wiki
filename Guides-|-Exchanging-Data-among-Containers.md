@@ -65,7 +65,7 @@ os : ubuntu                    # windows/ubuntu/android
 engine : pytorch               # acl/rknn/pytorch
 target_hostip : 1.2.3.4        # optional
 target_hostport : 8080         # optional
-
+target_serviceport : 5051      # optional, requested by Lablup on Oct. 17, 2022
 
 # for autonn
 dataset : dataset.yaml         # dataset path info for this project
