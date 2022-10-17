@@ -50,12 +50,15 @@ classDiagram
 
 ```
 
-Containers should implement the following core Rest APIs for other containers service;
+TANGO Core Rest APIs Summary:
+
 
 | Container Type | Rest API exposed to other containers |
 |:---------------|:----------|
-| *Leader Container* | `status_report()`|
-| *Member Container* | `start()`, `stop()`, `status_request()`|
+| *Leader Container* | `http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report?container_id=<container_id>&user_id=<user_id>&project_id=<project_id>&status=<status>` |
+| <td rowspan=3>*Member Container*</td>  | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start?user_id=<user_id>&project_id=<project_id>`|
+|                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop?user_id=<user_id>&project_id=<project_id>`|
+|                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request?user_id=<user_id>&project_id=<project_id>`|
 
 
 * In addition to these core APIs, each container can implement its own private or public APIs if needed.
