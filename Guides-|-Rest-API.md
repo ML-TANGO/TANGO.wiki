@@ -50,7 +50,13 @@ classDiagram
 
 ```
 
+----
+
 Basic form of the core TANGO REST API consist of scheme, hosts, url-path, and query.
+
+```html
+http://<DOCKER_HOST_IP>:<CONTAINER_HOST_PORT>/command?arg1=val1&arg2=val2 ...
+```
 
 | Component | Name |
 |:----------|:------|
@@ -58,11 +64,6 @@ Basic form of the core TANGO REST API consist of scheme, hosts, url-path, and qu
 | *<DOCKER_HOST_IP>:<CONTAINER_HOST_PORT>* | hosts |
 | */command* | url-path |
 | *?arg1=val1&arg2=val2* | queries |
-
-```html
-http://<DOCKER_HOST_IP>:<CONTAINER_HOST_PORT>/command?arg1=val1&arg2=val2 ...
-```
-
 * `?` symbol denotes start of query strings
 * mutiple query strings should be separated with `&` symbol.
 
