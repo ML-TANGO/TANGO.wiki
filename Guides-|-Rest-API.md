@@ -50,15 +50,49 @@ classDiagram
 
 ```
 
-TANGO Core Rest APIs Summary:
+Basic form of the core TANGO REST API consist of scheme, hosts, url-path, and query.
 
-| Container Type | Rest API exposed to other containers |
-|:---------------|:----------|
-| *Leader Container* | `http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report?container_id=<container_id>&user_id=<user_id>&project_id=<project_id>&status=<status>` |
-| *Member Container* | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start?user_id=<user_id>&project_id=<project_id>`  |
-|                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop?user_id=<user_id>&project_id=<project_id>` |
-|                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request?user_id=<user_id>&project_id=<project_id>`|
+| Component | Name |
+|:----------|:------|
+| *http://* | scheme |
+| *<DOCKER_HOST_IP>:<CONTAINER_HOST_PORT>* | hosts |
+| */command* | url-path |
+| *?arg1=val1&arg2=val2* | queries |
 
+```html
+http://<DOCKER_HOST_IP>:<CONTAINER_HOST_PORT>/command?arg1=val1&arg2=val2 ...
+```
+
+* `?` symbol denotes start of query strings
+* mutiple query strings should be separated with `&` symbol.
+
+----
+
+**TANGO Core Rest APIs Summary**
+<table>
+<thead>
+  <tr>
+    <th>Container Type</th>
+    <th>Exposed REST APIs</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><em>Leader Container</em></td>
+    <td><code>http://&lt;DOCKER_HOST_IP&gt;:&lt;PROJECT_MANAGER_PORT&gt;/status_report?container_id=&lt;lt container_id&gt;&user_id=&lt;user_id&gt;&project_id=&lt;project_id&gt;&status=&lt;status&gt;</code></td>
+  </tr>
+  <tr>
+    <td rowspan="3"><em>Member Container</em></td>
+    <td><code>http://&lt;DOCKER_HOST_IP&gt;:&lt;PROJECT_MANAGER_PORT&gt;/start?user_id=&lt;user_id&gt;&project_id=&lt;project_id&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>http://&lt;DOCKER_HOST_IP&gt;:&lt;PROJECT_MANAGER_PORT&gt;/stop?user_id=&lt;user_id&gt;&project_id=&lt;project_id&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>http://&lt;DOCKER_HOST_IP&gt;:&lt;PROJECT_MANAGER_PORT&gt;/status_request?user_id=&lt;user_id&gt;&project_id=&lt;project_id&gt;</code></td>
+  </tr>
+</tbody>
+</table>
 
 * In addition to these core APIs, each container can implement its own private or public APIs if needed.
 * Refer to [Guide | TANGO Architecture](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-TANGO-Architecture) for usage of the Rest APIs among *Leader Container* and *Member Containers*.
