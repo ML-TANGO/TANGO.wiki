@@ -8,8 +8,8 @@ As of 12 Oct. 2022, TANGO containers use ports as follows:
 |---------------|------|------------------|-------------------|------------|
 | project_manager  | Project Manager | 8085 | 0.0.0.0:8085->8085/tcp,<br>:::8085->8085/tcp | Tesla Systems, ETRI |
 | db_for_project_manager | PostgreSQL DB for Project Manager | None | 5432/tcp | Tesla Systems |
-| labeling | Dataset Labelling | 8086 |0.0.0.0:8086->80/tcp,<br>:::8086->80/tcp | Weda Co. |
-| labeling | Dataset Labelling Server | 8095 |0.0.0.0:10236->8095/tcp,<br>:::8095->10236/tcp | Weda Co. |
+| labeling | Dataset Labelling Web UI | 8086 |0.0.0.0:8086->80/tcp,<br>:::8086->80/tcp | Weda Co. |
+| labeling | Dataset Labelling Server REST API  | 8095 |0.0.0.0:8095->10236/tcp,<br>:::8095->10236/tcp | Weda Co. |
 | mariadb | Maria DB for Dataset Labelling | 3306 | 0.0.0.0:3306->3306/tcp,<br> :::3306->3306/tcp | Weda Co. |
 | bmas | Base Model Selection | 8081 | 0.0.0.0:8081->8081/tcp,<br>:::8081->8081/tcp| Georgia Tech |
 | vis2code  | NN Model Visualization | 8091 |0.0.0.0:8091->8091/tcp, <br>:::8091->8091/tcp | HongIk University |
