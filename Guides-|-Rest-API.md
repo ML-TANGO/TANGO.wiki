@@ -52,12 +52,11 @@ classDiagram
 
 TANGO Core Rest APIs Summary:
 
-
 | Container Type | Rest API exposed to other containers |
 |:---------------|:----------|
 | *Leader Container* | `http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report?container_id=<container_id>&user_id=<user_id>&project_id=<project_id>&status=<status>` |
-| <td rowspan=3>*Member Container*</td>  | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start?user_id=<user_id>&project_id=<project_id>`|
-|                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop?user_id=<user_id>&project_id=<project_id>`|
+| *Member Container* | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start?user_id=<user_id>&project_id=<project_id>`  |
+|                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop?user_id=<user_id>&project_id=<project_id>` |
 |                    | `http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request?user_id=<user_id>&project_id=<project_id>`|
 
 
