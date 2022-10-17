@@ -3,6 +3,7 @@
 ToC
 * [Rest API Guides](#rest-api-guides)
    * [Core Rest APIs provided by the Project Manager](#core-rest-apis-provided-by-the-project-manager)
+      * [status_report()](#status_report)
    * [Core Rest APIs provided by the Member Containers](#core-rest-apis-provided-by-the-member-containers)
       * [start()](#start)
       * [stop()](#stop)
@@ -78,15 +79,17 @@ classDiagram
     }
 
 ```
-```
+
 ### status_report()
 
-**URI for HTTP GET Message calling from Member Containers.**
+**URI format HTTP GET Message calling from Member Containers.**
+
 ```HTML
-http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report&container_id=<container_id>&user_id=<user_id>project_id=<project_id>&status=<status>
+http://<DOCKER_HOST_IP>:<PROJECT_MANAGER_PORT>/status_report?container_id=<container_id>&user_id=<user_id>&project_id=<project_id>&status=<status>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
+
 ```python
 status_report(container_id=<container_id>, user_id=<user_id>, project_id=<project_id>, status=<status>)
 ```
@@ -139,9 +142,9 @@ classDiagram
 
 The *Leader Container* (`Project Manager`) will call `start()`, provided and exposed by *Member Container*, to make the *Member Container* start its  task associated with `<project_id>` and `<user_id>`.
 
-**URI HTTP GET Message calling from Member Containers.**
+**URI format HTTP GET Message calling from Member Containers.**
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start&user_id=<user_id>&project_id=<project_id>
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/start?user_id=<user_id>&project_id=<project_id>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -164,10 +167,10 @@ start(project_id=<project_id>, user_id=<user_id>)
 
 The *Leader Container* (`Project Manager`) will call `stop()`, provided and exposed by *Member Container*, in order to enforce the *Member Container* stop its current task associated with `<project_id>` and `<user_id>`.
 
-**URI HTTP GET Message calling from Member Containers.**
+**URI format HTTP GET Message calling from Member Containers.**
 
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop&user_id=<user_id>&project_id=<project_id>
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/stop?user_id=<user_id>&project_id=<project_id>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
@@ -192,16 +195,17 @@ The *Leader Container* (`Project Manager`) wil calls `status_request()`, provide
 * periodically (defined by its internal frequency) calls `status_request(project_id=<project_id>, user_id=<user_id>)`  in order to check the task status in the member container after call to `start(), or
 * instantly calls `status_request(project_id="", user_id="")` in order to check the container readiness check during its project configuration phase before any call to `start()`.
 
-**URI HTTP GET Message calling from Member Containers.**
+**URI format HTTP GET Message calling from Member Containers.**
 
 ```HTML
-http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request&user_id=<user_id>&project_id=<project_id>
+http://<DOCKER_HOST_IP>:<MEMBER_CONTAINER_PORT>/status_request?user_id=<user_id>&project_id=<project_id>
 ```
 
 **Equivalent route function form in Python Web Framework (e.g, Django)**
 ```
 status_request(project_id=<project_id>, user_id=<user_id>)
 ```
+
 > * `<DOCKER_HOST_IP>`: the IP address or DNS Name of the machine that runs Docker Engine
 > * `<MEMBER_CONTAINER_PORT>`: port number associated with the corresponding *Member Container*
 >   * refer to [Continer Port Map Guide](https://github.com/ML-TANGO/TANGO/wiki/Guides-%7C-Container-Port-Map)
