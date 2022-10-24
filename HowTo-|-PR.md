@@ -1,5 +1,44 @@
 # How to PR (Pull Request)
 
+**TL;DR**
+
+```bash
+#---------------------------------------------------------------
+# 1. Update your local main branch
+#---------------------------------------------------------------
+$ git checkout main
+$ git pull
+
+# resolve conflicts if any.
+
+$ git add
+$ git commit
+
+#---------------------------------------------------------------
+# 2. Update your local feature branch with local main branch
+#---------------------------------------------------------------
+$ git checkout <your_feature_branch>
+$ git merge main
+
+# resolve conflicts if it any.
+
+$ git add 
+$ git commit
+$ git push
+
+#---------------------------------------------------------------
+# 3. Update your local main branch with your local feature branch
+#---------------------------------------------------------------
+$ git checkout main
+$ git merge <your_feature_branch>
+
+# resolve conflicts if any.
+
+$ git add
+$ git commit
+$ git push
+```
+
 References:
 * [Git 협업 할 때 branch 생성 후 pull request까지의 과정](https://developer-eun-diary.tistory.com/42)
 
