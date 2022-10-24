@@ -17,7 +17,7 @@ As of 12 Oct. 2022, TANGO containers use ports as follows:
 | autonn | Neck NAS | 8089 |0.0.0.0:8089->8089/tcp,<br>:::8089->8089/tcp | Korea University, ETRI |
 | code_gen | Code Generator | 8888 |0.0.0.0:8888->8888/tcp,:::8888->8888/tcp| ETRI |
 | cloud_deploy | Image (for taget deployment) Builder | 7007 (API) <br> 8080 (GUI) | 0.0.0.0:7007->7007/tcp<br>:::7007->7007/tcp<br>0.0.0.0:8080->8080/tcp<br>:::8080->8080/tcp | Lablup Inc.|
-|              | cloud_deploy | 8890 | 0.0.0.0:8090->8090/tcp,<br>:::8090->8090/tcp | Lablup Inc.|
+|              | cloud_deploy | 8890 | 0.0.0.0:8890->8890/tcp,<br>:::8890->8890/tcp | Lablup Inc.|
 | ondevice_deploy | On Device Deploy  | 8891 | 0.0.0.0:8891->8891/tcp,<br>:::8891->8891/tcp | ETRI |
 
 <img src="https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/media/TANGO%20Port%20Mapping.png" width="800">
