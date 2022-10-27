@@ -262,7 +262,7 @@ The `layer` in the `basemodel.yml` uses the following convention;
 
 ### VGG16.json 
 
-Current JSON format output of Visualizer developed by HongIk University.
+Current JSON format output of Base Model Select developed by HongIk University.
 
 ```json
 Node
