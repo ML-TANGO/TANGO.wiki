@@ -95,7 +95,7 @@ task_type : classification     # classification/detection
 target_info : cloud            # /pc/on_device/cloud
 cpu : x86                      # arm/x86
 acc : cpu                      # cuda/opencl/cpu
-memory: 32                     # MB unit
+memory: 32                     # GByte unit
 os : ubuntu                    # windows/ubuntu/android
 engine : pytorch               # acl/rknn/pytorch
 target_hostip : 1.2.3.4        # optional, (only applicable for target_info == [pc|cloud] ) requested by Lablup on Oct. 17, 2022
