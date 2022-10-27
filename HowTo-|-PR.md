@@ -4,7 +4,7 @@
 
 ```bash
 #---------------------------------------------------------------
-# 1. Update your local main branch
+# 1. Synch your local 'main' branch with current remote 'main' branch
 #---------------------------------------------------------------
 $ git checkout main
 $ git pull
@@ -15,7 +15,7 @@ $ git add
 $ git commit
 
 #---------------------------------------------------------------
-# 2. Update your local feature branch with local main branch
+# 2. Synch your local 'feature' branch with current local 'main' branch
 #---------------------------------------------------------------
 $ git checkout <your_feature_branch>
 $ git merge main
@@ -27,7 +27,7 @@ $ git commit
 $ git push
 
 #---------------------------------------------------------------
-# 3. Update your local main branch with your local feature branch
+# 4. Synch your current local 'main' branch with your current local 'feature' branch
 #---------------------------------------------------------------
 $ git checkout main
 $ git merge <your_feature_branch>
@@ -36,8 +36,14 @@ $ git merge <your_feature_branch>
 
 $ git add
 $ git commit
+
+#---------------------------------------------------------------
+# 5. Synch current remote 'main' branch with your current local 'main' branch
+#---------------------------------------------------------------
 $ git push
 ```
+* I use `current` adjective to emphasize that other developers might make changes and commit to other/same remote/local branch on which your are working on.
+* Remember that there might be concurrent commit/push among developers. Hence, you should always check the current contents of the branch is up-to-date or not.
 
 References:
 * [Git 협업 할 때 branch 생성 후 pull request까지의 과정](https://developer-eun-diary.tistory.com/42)
