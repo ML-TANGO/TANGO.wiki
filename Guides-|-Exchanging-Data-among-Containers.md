@@ -6,8 +6,8 @@ TOC
   - [dataset.yaml](#datasetyaml)
   - [basemodel.yaml](#basemodelyaml)
     - [Layer Notation](#layer-notation)
-    - [VGG16.json](#vgg16json)
-    - [model_x.pth](#model_x.pth)
+  - [VGG16.json](#vgg16json)
+  - [model_x.pth](#model_x.pth)
   - [neural_net_info.yaml](#neural_net_infoyaml)
   - [deployment.yaml](#deploymentyaml)
   - [nn_model.zip](#nn_modelzip)
@@ -60,7 +60,7 @@ Following informations will be shared among containers at project level.
 |---------------|------|------------------|-------------------|------------|
 | project_info.yaml | YAML | Project Manager | User requirements and target info | file structure should be finalized |
 | dataset.yaml | YAML | Project Manager,<br>Labeling Tool | Information on labelled dataset | used as input to <br>Base Model Selector, AutoNN(bb_nas/neck_nas) |
-| VGG16.json | JSON | Base Model Select | NN model definition from Visualizer | - |
+| VGG16.json | JSON | Base Model Select | NN model definition from Base Model Select | - |
 | model_x.pth | Pytorch Model Format | Visualizer | NN model from Visualizer | suffix `x` consists of randome ascii chars plus eight digists |
 | neural_net_info.yaml | YAML | AutoNN | Info NN model from AutoNN | file structure finalized |
 | best.onnx | ONNX | NN Model file | AutoNNN | NN Model from AutoNN | - |
