@@ -13,3 +13,7 @@
   * [KR version Git Cheatsheet ](https://training.github.com/downloads/ko/github-git-cheat-sheet/)
   * [EN version Git Cheatsheet](https://training.github.com/downloads/github-git-cheat-sheet/)
 * [Learning resources](https://docs.github.com/en/get-started/quickstart/git-and-github-learning-resources)
+
+# Git, GitHub KB
+
+* [git checkout file or folder from another branch](https://www.freecodecamp.org/news/git-checkout-file-from-another-branch/)
