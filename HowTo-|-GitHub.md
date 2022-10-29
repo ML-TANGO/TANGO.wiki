@@ -16,4 +16,45 @@
 
 # Git, GitHub KB
 
-* [git checkout file or folder from another branch](https://www.freecodecamp.org/news/git-checkout-file-from-another-branch/)
+## [git checkout file or folder from another branch](https://www.freecodecamp.org/news/git-checkout-file-from-another-branch/)
+
+Git Checkout Use Case Example
+You are working on a branch called **feature/A** containing a file named `utils.js`. 
+You have another branch called **feature/B** with an **updated** `utils.js` file.
+
+You want to checkout that file and bring it from the branch called **feature/B** to the branch called **feature/A**.
+
+### Solution 1: Use the `git checkout` command
+
+The `git checkout` command offers a simple way to get a file or a folder from another branch.
+
+Here is the syntax to checkout a file from another branch:
+```
+
+git checkout <other-branch-name> -- path/to/your/folder
+```
+
+Here is the process to follow:
+
+1. Checkout to the branch where you want to copy the file.
+
+```
+git checkout feature/A
+```
+
+2. Once you are on the correct branch, copy the file.
+
+```
+git checkout feature/B -- utils.js
+```
+
+3. Use the [git status](https://timmousk.com/blog/git-status/) command to ensure that the file has been copied.
+
+4. Commit and push to a remote.
+
+When using the checkout command, you can also get:
+
+* A folder from another branch.
+* Multiple files by specifying each one of them.
+
+Also, note that you can get a file/folder from the stash.
