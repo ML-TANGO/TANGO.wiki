@@ -6,16 +6,64 @@ References:
 
 If your Computer has NVIDIA Graphic cards, Install NVIDIA Graphic Driver to improve Graphics related performance.
 
-## Step 01: Disable [nouveau] driver that is loaded by default as generic graphic driver.
+## Step 01: Disable **nouveau** driver that is loaded by default as generic graphic driver.
 
 Run following command as root or sudo
 ```bash
+$ sudo lsmod | grep nouveau
+nouveau              1949696  0
+mxm_wmi                16384  1 nouveau
+wmi                    32768  2 mxm_wmi,nouveau
+video                  49152  1 nouveau
+i2c_algo_bit           16384  1 nouveau
+ttm                   106496  1 nouveau
+drm_kms_helper        184320  1 nouveau
+drm                   491520  4 drm_kms_helper,ttm,nouveau
 ```
+* `lsmod`:  program to show the status of modules in the Linux Kernel
 
+if the result contains `nouveau`, do following step
+```bash
+$ sudo vi  /etc/modprobe.d/blacklist-nouveau.conf
+
+# add to the end (create new if it does not exist)
+blacklist nouveau
+options nouveau modeset=0
+
+
+$ sudo update-initramfs -u
+$ sudo reboot
+```
 ## Step 02 : Check Driver Version for your Graphic Card on NVIDIA official site
 
+```bash
+# confirm the cards on your computer
+$ lspci | grep VGA
+01:00.0 VGA compatible controller: NVIDIA Corporation GA102 [GeForce RTX 3090] (rev a1)
+```
 
+NVIDIA Driver is provided on Ubuntu official repository.Before installing, make sure the Driver Version for your Graphic Card on NVIDIA official site as follows: 
+* https://www.nvidia.com/Download/index.aspx?lang=en
 
+For GeForce RTX 3090, form the https://www.nvidia.com/Download/driverResults.aspx/193095/en-us/ 
+
+**LINUX X64 (AMD64/EM64T) DISPLAY DRIVER**
+Version: | 515.76
+-- | --
+Release Date: | 2022.9.20
+Operating System: | Linux 64-bit
+Language: | English (US)
+File Size: | 347.96 MB
+
+```bash
+# install the driver for your card
+$ sudo apt -y install sudo apt -y install nvidia-driver-515
+```
+
+```bash
+# verify installation to show Graphic cards' status
+$ nvidia-smi
+```
 
 ----
 
