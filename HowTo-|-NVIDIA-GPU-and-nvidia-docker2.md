@@ -6,9 +6,11 @@ References:
 
 If your Computer has NVIDIA Graphic cards, Install NVIDIA Graphic Driver to improve Graphics related performance.
 
-## Step 01: Disable **nouveau** driver that is loaded by default as generic graphic driver.
+## Step 01: Disable **nouveau** driver on your system
 
-Run following command as root or sudo
+Disable **nouveau** driver that is loaded by default as generic graphic driver.
+
+Run following command as root or using sudo;
 ```bash
 $ sudo update-pciids
 $ sudo lsmod | grep nouveau
@@ -68,6 +70,11 @@ $ nvidia-smi
 If you got the following error message, reboot your system or please refer to [Failed to initialize NVML: Driver/library version mismatch] link.
 ```bash
 Failed to initialize NVML: Driver/library version mismatch
+```
+
+## Step 03: CUDA driver Installation
+* [NVIDIA CUDA Installation Guide for Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#abstract)
+
 ----
 
 # How to install nvidia-docker2
