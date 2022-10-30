@@ -10,6 +10,7 @@ If your Computer has NVIDIA Graphic cards, Install NVIDIA Graphic Driver to impr
 
 Run following command as root or sudo
 ```bash
+$ sudo update-pciids
 $ sudo lsmod | grep nouveau
 nouveau              1949696  0
 mxm_wmi                16384  1 nouveau
@@ -30,7 +31,6 @@ $ sudo vi  /etc/modprobe.d/blacklist-nouveau.conf
 blacklist nouveau
 options nouveau modeset=0
 
-
 $ sudo update-initramfs -u
 $ sudo reboot
 ```
@@ -38,6 +38,7 @@ $ sudo reboot
 
 ```bash
 # confirm the cards on your computer
+$ sudo update-pciids
 $ lspci | grep VGA
 01:00.0 VGA compatible controller: NVIDIA Corporation GA102 [GeForce RTX 3090] (rev a1)
 ```
@@ -57,7 +58,7 @@ File Size: | 347.96 MB
 
 ```bash
 # install the driver for your card
-$ sudo apt -y install sudo apt -y install nvidia-driver-515
+$ sudo apt -y install nvidia-driver-515
 ```
 
 ```bash
