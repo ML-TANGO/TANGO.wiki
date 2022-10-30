@@ -48,7 +48,7 @@ $ lspci | grep VGA
 NVIDIA Driver is provided on Ubuntu official repository.Before installing, make sure the Driver Version for your Graphic Card on NVIDIA official site as follows: 
 * https://www.nvidia.com/Download/index.aspx?lang=en
 
-For GeForce RTX 3090, form the https://www.nvidia.com/Download/driverResults.aspx/193095/en-us/ 
+For GeForce RTX 3090, driver version info from the https://www.nvidia.com/Download/driverResults.aspx/193095/en-us/ 
 
 **LINUX X64 (AMD64/EM64T) DISPLAY DRIVER**
 Version: | 515.76
