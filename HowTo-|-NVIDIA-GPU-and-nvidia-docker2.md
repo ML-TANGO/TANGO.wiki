@@ -65,7 +65,9 @@ $ sudo apt -y install nvidia-driver-515
 # verify installation to show Graphic cards' status
 $ nvidia-smi
 ```
-
+If you got the following error message, reboot your system or please refer to [Failed to initialize NVML: Driver/library version mismatch] link.
+```bash
+Failed to initialize NVML: Driver/library version mismatch
 ----
 
 # How to install nvidia-docker2
