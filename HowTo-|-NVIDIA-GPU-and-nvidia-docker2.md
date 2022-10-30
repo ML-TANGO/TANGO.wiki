@@ -11,6 +11,7 @@ If your Computer has NVIDIA Graphic cards, Install NVIDIA Graphic Driver to impr
 Run following command as root or sudo
 ```bash
 ```
+
 ## Step 02 : Check Driver Version for your Graphic Card on NVIDIA official site
 
 
@@ -101,7 +102,10 @@ $ docker run --rm --runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=0 ubuntu:18.04 nvid
 ```
 
 
+## Enabling GPU access with Compose
 
+References
+* [Enabling GPU access to service containers](https://docs.docker.com/compose/gpu-support/#enabling-gpu-access-to-service-containers)
 
 
 
