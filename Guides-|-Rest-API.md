@@ -195,7 +195,7 @@ start(project_id=<project_id>, user_id=<user_id>)
 > *  `<user_id>`, `project_id` indicate the associated project user's ID and project ID respectively for the task.
 
 > The *Member Container* should respond with the HTTP response message
-> * 200 OK with `'Content-Type' / 'text/plain'="starting"`,  when it start it's task successfully.
+> * 200 OK with `'Content-Type' / 'text/plain'="started"`,  when it start it's task successfully.
 > * 200 OK with `'Content-Type' / 'text/plain'="error"` ,  when it did not start it's task.
 
 ----
