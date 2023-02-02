@@ -2,7 +2,7 @@
 
 As containers in TANGO share the IP address of Docker Host system, we use port numbers to identify the individual containers. A specific container in TANGO can be access with the port number for that container.
 
-As of 12 Oct. 2022, TANGO containers use ports as follows:
+As of 02 Feb. 2023, TANGO containers use ports as follows:
 
 |Container Name | Role | Docker Host Port | Detailed Port Map | Maintainer |
 |---------------|------|------------------|-------------------|------------|
@@ -19,5 +19,6 @@ As of 12 Oct. 2022, TANGO containers use ports as follows:
 | cloud_deploy | Image (for taget deployment) Builder | 7007 (API) <br> 8080 (GUI) | 0.0.0.0:7007->7007/tcp<br>:::7007->7007/tcp<br>0.0.0.0:8080->8080/tcp<br>:::8080->8080/tcp | Lablup Inc.|
 |              | cloud_deploy | 8890 | 0.0.0.0:8890->8890/tcp,<br>:::8890->8890/tcp | Lablup Inc.|
 | ondevice_deploy | On Device Deploy  | 8891 | 0.0.0.0:8891->8891/tcp,<br>:::8891->8891/tcp | ETRI |
+| k8s_deploy | Kubernetes Deploy  | 8901 | 0.0.0.0:8901->8901/tcp,<br>:::8901->8901/tcp | KPST |
 
 <img src="https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/media/TANGO%20Port%20Mapping.png" width="800">
