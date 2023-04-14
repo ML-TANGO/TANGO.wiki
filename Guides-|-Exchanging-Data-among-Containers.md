@@ -15,17 +15,45 @@ TOC
 ----
 
 # Volume for Exchanging Data
-TANGO uses volumes for exchanging project-level data among containers as follows;
+TANGO uses Docker host volume for exchanging project-level data among containers as follows;
 ```
 shared/common/<user_id>/<project_id>/
 ```
+* Note that `shared` volume is a Docker host volume defined at the `volumes:` section of top-level [`docker-compose.yml`](https://github.com/ML-TANGO/TANGO/blob/main/docker-compose.yml) file.
+
+You can check the physical file system path (mount point) of the `shared` volume by `docker volume inspect` command.
+* note that `shared` volume name is prefixed by `tango_` in the following command.
+```bash
+# list docker host volumes used.
+ TANGO $ docker volume ls | grep tango*
+local     tango_postgreSQL
+local     tango_shared
+
+# inspect tango_shared volume info
+TANGO $ docker volume inspect tango_shared
+[
+    {
+        "CreatedAt": "2023-04-14T16:36:31+09:00",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.project": "tango",
+            "com.docker.compose.version": "2.6.1",
+            "com.docker.compose.volume": "shared"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/tango_shared/_data",
+        "Name": "tango_shared",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+```
+
 Hence, all containers in TANGO, including Project Manager container, should support above format of volume by using `-v` option when the containers starts.
 
-Overall directory structure is as follows:
+Overall shared volume structure is as follows:
 ```bash
-$ tree ./TANGO/
-./TANGO/
-└──── shared
+shared
    ├── common
    │   └── user_id
    │       └── project_id
