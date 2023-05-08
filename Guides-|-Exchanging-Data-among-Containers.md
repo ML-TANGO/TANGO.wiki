@@ -138,8 +138,8 @@ dataset : dataset.yaml         # dataset path info for this project
 basemodel: basemodel.yaml      # base model
 
 # for deploy  (optional)
-# lightweight_level : 5          # 0 .. 10
-# precision_level : 5            # 0 .. 10
+# lightweight_level : 5          # 0 .. 10, that specifies the level of model optimization, 10 means "maximal optimization"
+# precision_level : 5            # 0 .. 10, that specifies the level of precision, 10 means "do not modify neural network model"
 # input_source : ./images        # url to receive input image stream, file/directory path, or camera device ID number(0-9) : renamed
 # output_method : 0              # 0=screen display, 1=text output, url to send output image stream, or directory path     : modified
 # confidence_thresh : 0.7        # 0..1 , for confidence threshold value                                                   : added
