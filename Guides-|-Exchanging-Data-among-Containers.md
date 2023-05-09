@@ -126,11 +126,11 @@ acc : cpu                      # cuda/opencl/cpu
 memory: 32                     # GByte unit
 os : ubuntu                    # windows/ubuntu/android
 engine : pytorch               # acl/rknn/pytorch
-target_hostip : 1.2.3.4        # optional, (only applicable for target_info == [pc|cloud] ) requested by Lablup on Oct. 17, 2022
-target_hostport : 8080         # optional, (only applicable for target_info == [pc|cloud] ) requested by Lablup on Oct. 17, 2022
-target_serviceport : 5051      # optional, (only applicable for target_info == [pc|cloud] ) requested by Lablup on Oct. 17, 2022
-nfs_ip: 1.2.3.4                # optional, (only applicable for target_info == k8s  ) requested by KPST  on May. 08, 2023
-nfs_path : /tango/common/model # optional, (only applicable for target_info == k8s  ) requested by KPST  on May. 08, 2023
+target_hostip : 1.2.3.4        # optional, (only applicable for target_info == [pc|cloud]) requested by Lablup on Oct. 17, 2022
+target_hostport : 8080         # optional, (only applicable for target_info == [pc|cloud]) requested by Lablup on Oct. 17, 2022
+target_serviceport : 5051      # optional, (only applicable for target_info == [pc|cloud]) requested by Lablup on Oct. 17, 2022
+nfs_ip: 1.2.3.4                # optional, (only applicable for target_info == k8s) requested by KPST  on May. 08, 2023
+nfs_path : /tango/common/model # optional, (only applicable for target_info == k8s) requested by KPST  on May. 08, 2023
 
 # for autonn
 nas_type : neck_nas            # possible enums are 'bb_nas' | 'neck_nas', default 'neck_nas'
@@ -138,13 +138,13 @@ dataset : dataset.yaml         # dataset path info for this project
 basemodel: basemodel.yaml      # base model
 
 # for deploy  (optional)
-# lightweight_level : 5          # 0 .. 10, that specifies the level of model optimization, 10 means "maximal optimization"
-# precision_level : 5            # 0 .. 10, that specifies the level of precision, 10 means "do not modify neural network model"
-# input_source : ./images        # url to receive input image stream, file/directory path, or camera device ID number(0-9) : renamed
-# output_method : 0              # 0=screen display, 1=text output, url to send output image stream, or directory path     : modified
-# confidence_thresh : 0.7        # 0..1 , for confidence threshold value                                                   : added
-# iou_thresh : 0.5               # 0..1 , for IOU(Intersection Over Union) threshold value                                 : added
-# user_editing : no              # allow users to modify code
+# lightweight_level : 5        # 0 .. 10, that specifies the level of model optimization, 10 means "maximal optimization"
+# precision_level : 5          # 0 .. 10, that specifies the level of precision, 10 means "do not modify neural network model"
+# input_source : ./images      # url to receive input image stream, file/directory path, or camera device ID number(0-9) : renamed
+# output_method : 0            # 0=screen display, 1=text output, url to send output image stream, or directory path     : modified
+# confidence_thresh : 0.7      # 0..1 , for confidence threshold value                                                   : added
+# iou_thresh : 0.5             # 0..1 , for IOU(Intersection Over Union) threshold value                                 : added
+# user_editing : no            # allow users to modify code
 ```
 
 ----
