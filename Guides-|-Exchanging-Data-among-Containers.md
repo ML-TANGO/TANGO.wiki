@@ -144,7 +144,7 @@ basemodel: basemodel.yaml      # base model
 # output_method : 0            # 0=screen display, 1=text output, url to send output image stream, or directory path     : modified
 # confidence_thresh : 0.7      # 0..1 , for confidence threshold value                                                   : added
 # iou_thresh : 0.5             # 0..1 , for IOU(Intersection Over Union) threshold value                                 : added
-# user_editing : no            # allow users to modify code
+# user_editing : no            # allow users to modify template codes (yes/no)
 ```
 
 ----
