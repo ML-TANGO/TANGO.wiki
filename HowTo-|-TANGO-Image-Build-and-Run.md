@@ -182,7 +182,8 @@ Now you can launch web browser and open URL `http://localhost:8085` or `http://a
 
 Then you can see the login page of TANGO as follows:
 
-<img src="./docs/media/TANGO_init_screen.png" alt="TANGO Screenshot" width="600px"/>
+<img src="https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/media/TANGO_init_screen.png" alt="TANGO Screenshot" width="600px"/>
+
 
 Once you can find the login page in the web browser, register new account and password and use the newly created account and password to login.
 
