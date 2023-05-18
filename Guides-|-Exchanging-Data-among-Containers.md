@@ -104,10 +104,11 @@ Following information will be shared among containers at project level.
 | deployment.yaml | YAML | Code_Gen | Info required for deployment | file structure finalized |
 | nn_model | Folder | Code_Gen | Folder for generated code from Code_Gen<br>template code also included | - |
 | nn_model.zip | ZIP | Code_Gen | zip of nn_model folder,<br>for OnDevice developers | - |
-| labeled_data | Foder | ?? | Folder for stroing labelled data | - |
+
 
 ## DataSet Folder for Integration Test
 
+For TANGO integration test, detection task with coco dataset used under following shared volume path:
 ```
 shared/dataset/coco
 ```
