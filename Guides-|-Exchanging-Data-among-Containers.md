@@ -1,5 +1,7 @@
 TOC
 - [Volume for Exchanging Data](#volume-for-exchanging-data)
+  - [How to inspect shared volume info](#how-to-inspect-shared-volume-info)
+  - [Check structure of shared volume](#check-structure-of-shared-volume)
   - [DataSet Folder for Integration Test](#dataset-folder-for-integration-test)
 - [Shared Data in TANGO workflow](#shared-data-in-tango-workflow)
   - [project_info.yaml](#project_infoyaml)
@@ -21,13 +23,17 @@ shared/common/<user_id>/<project_id>/
 
 You can check the physical file system path (mount point) of the `shared` volume by `docker volume inspect` command.
 * note that `shared` volume name is prefixed by `tango_` in the following command.
+
 ```bash
 # list docker host volumes used.
- TANGO $ docker volume ls | grep tango*
+TANGO $ docker volume ls | grep tango*
 local     tango_postgreSQL
 local     tango_shared
+```
 
-# inspect tango_shared volume info
+## How to inspect shared volume info
+
+```bash
 TANGO $ docker volume inspect tango_shared
 [
     {
@@ -46,9 +52,10 @@ TANGO $ docker volume inspect tango_shared
 ]
 
 ```
-# check structure of shared volume
+
+## Check structure of shared volume
 ```bash
-sudo tree /var/lib/docker/volumes/tango_shared/_data
+TANGO $ sudo tree /var/lib/docker/volumes/tango_shared/_data
 ```
 
 Hence, all containers in TANGO, including Project Manager container, should support above format of volume by using `-v` option when the containers starts.
