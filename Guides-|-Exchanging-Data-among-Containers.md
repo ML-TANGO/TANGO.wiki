@@ -405,9 +405,9 @@ anchors:
 # Output
 output_number: 3                # number of output layers (ex. 3-floor pyramid; P3, P4, P5)
 output_size:                    # [batch_size, anchors, pred, height, width]
-  [[1, 3, 85, 20, 20],
-   [1, 3, 85, 40, 40],
-   [1, 3, 85, 80, 80],
+  [[1, 3, 20, 20, 85],
+   [1, 3, 40, 40, 85],
+   [1, 3, 80, 80, 85],
   ]
 output_pred_format:             # 85 = 4(coordinate) + 1(confidence score) + 80(probability of classes)
   ['x', 'y', 'w', 'h', 'confidence', 'probability_of_classes']
