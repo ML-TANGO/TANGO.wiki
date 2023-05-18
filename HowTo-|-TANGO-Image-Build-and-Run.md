@@ -5,10 +5,10 @@ If you have not installed the docker and docker-compose, please refer to followi
 ### Docker and Docker-compose Installation <a name="docker_install"></a>
 
 The descriptions in this sections are based on follow test environments:
-* Linux Ubuntu 18.04 and 20.04 LTS
+* Linux Ubuntu 18.04, 20.04, 22.04 LTS
 
 <details>
-    <summary>System Prerequisite</summary>
+    <summary>System Prerequisites</summary>
 
 ```bash
 sudo apt-get update
@@ -25,6 +25,10 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 <details>
     <summary>How to install docker engine</summary>
 
+Refer to following reference for up-to-date information
+* [Install Docker Engine](https://docs.docker.com/engine/install/)
+* [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+
 ```bash
 sudo apt-get update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
@@ -40,42 +44,33 @@ docker --version
 <details>
     <summary>How to install NVIDIA container toolkit</summary>
 
+Refer to following reference for up-to-date information
+* [NVIDIA container toolkit installation](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#installation-guide)
 
 TANGO can use GPU resources in some containers such as bms, autonn_nk, autonn_bb, etc.
-
-
 You would consider installing NVIDIA container toolkit.
-
-
 * Make sure you have installed the NVIDIA driver and Docker 20.10 for your linux machine.
 * You do not need to install the CUDA toolkit on the host, but the driver need to be installed.
 * With the release of Docker 19.03, usage of nvidia-docker2 packages is deprecated since NVIDIA GPUs are now natively supported as devices in the Docker runtime.
 
 ```bash
-distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-
-curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
-
-curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
-
-sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
-
-sudo systemctl restart docker
-```
-* you can check the latest version info at https://github.com/docker/compose/releases/
-
-```bash
-sudo chmod +x /usr/local/bin/docker-compose
+$ distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+$ curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
+$ curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+$ sudo apt-get update && sudo apt-get install -y nvidia-container-toolkit
+$ sudo systemctl restart docker
 ```
 
-Check the installed `docker-compose` version.
-```bash
-docker-compose --version
-```
 </details>
 
 <details>
     <summary>How to install docker-compose</summary>
+
+Refer to following reference for up-to-date information
+* [docker-compose](https://github.com/docker/compose)
+
+Note that `docker compose` and `docker-compose` are different. Ther former is subcommand `compose` of `docker`.
+* [Difference between "docker compose" and "docker-compose"](https://stackoverflow.com/questions/66514436/difference-between-docker-compose-and-docker-compose)
 
 ```bash
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.6.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
