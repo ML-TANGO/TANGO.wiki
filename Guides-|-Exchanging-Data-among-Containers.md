@@ -6,8 +6,6 @@ TOC
   - [dataset.yaml](#datasetyaml)
   - [basemodel.yaml](#basemodelyaml)
     - [Layer Notation](#layer-notation)
-  - [VGG16.json](#vgg16json)
-  - [model_x.pth](#model_x.pth)
   - [neural_net_info.yaml](#neural_net_infoyaml)
   - [deployment.yaml](#deploymentyaml)
   - [nn_model.zip](#nn_modelzip)
