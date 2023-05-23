@@ -76,11 +76,11 @@ Failed to initialize NVML: Driver/library version mismatch
 * [NVIDIA CUDA Installation Guide for Linux](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#abstract)
 
 ----
-Refer to following reference for up-to-date information
-* [NVIDIA container toolkit installation](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#installation-guide)
 
 # How to install nvidia-docker2
 
+Refer to following reference for up-to-date information
+* [NVIDIA container toolkit installation](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#installation-guide)
 
 ## Installation of nvidia-dcoker2
 ```bash
