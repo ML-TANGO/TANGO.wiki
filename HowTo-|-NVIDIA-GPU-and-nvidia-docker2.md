@@ -98,12 +98,12 @@ $ distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
 #-----------------------------------
 $ sudo apt-get update
 $ sudo apt-get install -y nvidia-docker2
-$ sudo apt-get install -y nvidia-container-toolkit (Optional, Recommend to execute it for using GPU in Docker)
+$ sudo apt-get install -y nvidia-container-toolkit #(Optional, Recommend to execute it for using GPU in Docker)
 
 #-----------------------------------
 # Configure the Docker daemon
 #-----------------------------------
-$ sudo nvidia-ctk runtime configure --runtime=docker (Optional, Recommend to execute it for using GPU in Docker)
+$ sudo nvidia-ctk runtime configure --runtime=docker #(Optional, Recommend to execute it for using GPU in Docker)
 
 #-----------------------------------
 # restart docker service
