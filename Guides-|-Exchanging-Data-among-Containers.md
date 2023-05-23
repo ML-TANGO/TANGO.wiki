@@ -108,16 +108,19 @@ Following information will be shared among containers at project level.
 
 ## DataSet Folder for Integration Test
 
-For TANGO integration test, detection task with coco dataset used under following shared volume path:
+For TANGO integration test, detection task with `coco` dataset used under following shared volume path:
 ```
-shared/dataset/coco
+shared/datasets/coco
 ```
+* Note thta `shared` means docker host volume name and it's physical path couldb be `/var/lib/docker/volumes/tango_shared/_data` 
+
 
 ----
 
 # Shared Data in TANGO workflow
 
 In this section, shared data among the containers of TANGO undergoing project workflow are explained.
+
 
 ## project_info.yaml
 
