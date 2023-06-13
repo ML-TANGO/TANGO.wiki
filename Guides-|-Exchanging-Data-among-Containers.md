@@ -447,6 +447,9 @@ build:
 deploy:
     type: docker #or native
     work_dir: /test/test
+    pre_exec: ['tensorrt-converter.py', param1, param2]      # if engine is tensorrt, 
+                                                             # pre_exec must be executed before deployment to generate tensorrt model 
+                                                             # for the target machine
     entrypoint: [run.sh, -p, "opt1", "arg"]
     network:
         service_host_ip: 1.2.3.4                             # for cloud
