@@ -137,9 +137,9 @@ acc : cpu                      # cuda/opencl/cpu
 memory: 32                     # GByte unit
 os : ubuntu                    # windows/ubuntu/android
 engine : pytorch               # acl/rknn/pytorch/tvm/tensorrt
-target_hostip : 1.2.3.4        # optional, (only applicable for target_info == [k8s|cloud]) requested by Lablup on Oct. 17, 2022
-target_hostport : 8080         # optional, (only applicable for target_info == [k8s|cloud]) requested by Lablup on Oct. 17, 2022
-target_serviceport : 5051      # optional, (only applicable for target_info == [k8s|cloud|k8s]) requested by Lablup on Oct. 17, 2022
+target_hostip : 1.2.3.4        # default value = "" but this value must be set if a user want to make a server/client application
+target_hostport : 8080         # default value = "" but this value must be set if a user want to make a server/client application
+target_serviceport : 5051      # default value = "" but this value must be set if a user want to make a server/client application
 nfs_ip: 1.2.3.4                # optional, (only applicable for target_info == k8s) requested by KPST  on May. 08, 2023
 nfs_path : /tango/common/model # optional, (only applicable for target_info == k8s) requested by KPST  on May. 08, 2023
 
