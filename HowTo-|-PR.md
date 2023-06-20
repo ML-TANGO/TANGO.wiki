@@ -18,7 +18,7 @@ $ git commit
 # 2. Synch your local 'feature' branch with current local 'main' branch
 #---------------------------------------------------------------
 $ git checkout <your_feature_branch>
-$ git merge main
+$ git merge --no-ff main
 
 # resolve conflicts if it any.
 
@@ -30,7 +30,7 @@ $ git push
 # 4. Synch your current local 'main' branch with your current local 'feature' branch
 #---------------------------------------------------------------
 $ git checkout main
-$ git merge <your_feature_branch>
+$ git merge --no-ff <your_feature_branch>
 
 # resolve conflicts if any.
 
@@ -175,7 +175,7 @@ $ git pull origin main
 $ git checkout etri_feature01)
 
 # 로컬 저장소의 main 로컬 브랜치의 최신 내용을 로컬 저장소의 작업용 로컬 브랜치(e.g., etri_feature01)에 반영
-$ git merge main
+$ git merge --no-ff main
 ```
 merge 과정에서 conflict(코드의 동일한 위치를 2명 이상이 동시에 수정하여, Git에 의한 자동 merge가 불가능한 상황)가 발생하는 경우, 해결해주어야 한다.
 
