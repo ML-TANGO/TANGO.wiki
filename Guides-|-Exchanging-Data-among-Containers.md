@@ -439,16 +439,17 @@ build:
         engine: pytorch
         libs: [python==3.9, torch>=1.1.0]
         custom_packages:
-            apt:
+            apt:                                             # when build docker image, install the items with apt command
                 - vim
                 - hello
-            pypi:
+            pypi:                                            # when build docker image, install the items with pip command
                 - flask==1.2.3
                 
 deploy:
     type: docker #or native
     work_dir: /test/test
-    pre_exec: ['tensorrt-converter.py', param1, param2]      # if engine is tensorrt, 
+    pre_exec: [['tensorrt-converter.py', param1, param2], ['hello.py]] # run these items sequentially when make docker image
+                                                             # if engine is tensorrt or else, 
                                                              # pre_exec must be executed before deployment to generate tensorrt model 
                                                              # for the target machine
     entrypoint: [run.sh, -p, "opt1", "arg"]
