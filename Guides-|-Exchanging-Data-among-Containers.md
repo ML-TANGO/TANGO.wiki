@@ -136,7 +136,7 @@ cpu : x86                      # arm/x86
 acc : cpu                      # cuda/opencl/cpu
 memory: 32                     # GByte unit
 os : ubuntu                    # windows/ubuntu/android
-engine : pytorch               # acl/rknn/pytorch/tvm/tensorrt/tflite
+engine : pytorch               # acl/pytorch/tvm/tensorrt/tflite
 target_hostip : 1.2.3.4        # default value = "" but this value must be set if a user wants to make a server/client application
 target_hostport : 8080         # default value = "" but this value must be set if a user wants to make a server/client application
 target_serviceport : 5051      # default value = "" but this value must be set if a user wants to make a server/client application
