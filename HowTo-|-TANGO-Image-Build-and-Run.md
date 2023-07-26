@@ -50,8 +50,11 @@ Refer to following reference for up-to-date information
 TANGO can use GPU resources in some containers such as bms, autonn_nk, autonn_bb, etc.
 You would consider installing NVIDIA container toolkit.
 * Make sure you have installed the NVIDIA driver and Docker 20.10 for your linux machine.
-* You do not need to install the CUDA toolkit on the host, but the driver need to be installed.
-* With the release of Docker 19.03, usage of nvidia-docker2 packages is deprecated since NVIDIA GPUs are now natively supported as devices in the Docker runtime.
+  * refer to 
+     * [NVIDIA Driver Installation Quickstart Guide - Package Manager - Ubuntu LTS ](https://docs.nvidia.com/datacenter/tesla/tesla-installation-notes/index.html#ubuntu-lts)
+     * [How to find NVIDIA driver version on Linux](https://www.cyberciti.biz/faq/check-print-find-nvidia-driver-version-on-linux-command/)
+  * You do not need to install the CUDA toolkit on the host, but **the driver need to be installed**.
+  * With the release of Docker 19.03, usage of nvidia-docker2 packages is deprecated since NVIDIA GPUs are now natively supported as devices in the Docker runtime.
 
 ```bash
 $ distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
