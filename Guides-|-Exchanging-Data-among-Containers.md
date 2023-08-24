@@ -140,8 +140,11 @@ memory: 32                     # GByte unit
 os : ubuntu                    # windows/ubuntu/android
 engine : pytorch               # acl/pytorch/tvm/tensorrt/tflite
 target_hostip : 1.2.3.4        # default value = "" but this value must be set if a user wants to make a server/client application
+                               # optional, (only applicable for target_info == Cloud, K8S, K8S_Jetson_Nano, or PC_Server)
 target_hostport : 8080         # default value = "" but this value must be set if a user wants to make a server/client application
+                               # optional, (only applicable for target_info == Cloud, K8S, K8S_Jetson_Nano, or PC_Server)
 target_serviceport : 5051      # default value = "" but this value must be set if a user wants to make a server/client application
+                               # optional, (only applicable for target_info == Cloud, K8S, K8S_Jetson_Nano, or PC_Server)
 nfs_ip: 1.2.3.4                # optional, (only applicable for target_info == k8s) requested by KPST  on May. 08, 2023
 nfs_path : /tango/common/model # optional, (only applicable for target_info == k8s) requested by KPST  on May. 08, 2023
 
