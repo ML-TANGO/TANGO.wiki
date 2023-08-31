@@ -2,9 +2,9 @@
 
 **TL;DR**
 
-**Please use [Github PR function](https://github.com/ML-TANGO/TANGO/pulls) instead of git command line explained below**
+**For protection of `main` branch, Please use [Github PR function](https://github.com/ML-TANGO/TANGO/pulls) instead of git command line explained below**
 
-**아래의 설명한 명령행 대신에, 가능하면 [Github에서 제공하는 PR](https://github.com/ML-TANGO/TANGO/pulls)을 사용하시기 바랍니다.**
+**`main` 브랜치의 보호를 위하여 아래의 설명한 명령행 대신에, [Github에서 제공하는 PR](https://github.com/ML-TANGO/TANGO/pulls)을 사용하시기 바랍니다.**
 
 ```bash
 #---------------------------------------------------------------
