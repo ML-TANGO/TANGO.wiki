@@ -2,6 +2,9 @@
 
 **TL;DR**
 
+**Please use Github PR function instead of git command line explained below**
+**아래의 설명한 명령행 대신에, 가능하면 Github에서 제공하는 PR을 사용하시기 바랍니다.**
+
 ```bash
 #---------------------------------------------------------------
 # 1. Synch your local 'main' branch with current remote 'main' branch
@@ -18,7 +21,7 @@ $ git commit
 # 2. Synch your local 'feature' branch with current local 'main' branch
 #---------------------------------------------------------------
 $ git checkout <your_feature_branch>
-$ git merge --no-ff main
+$ git merge main
 
 # resolve conflicts if it any.
 
@@ -30,7 +33,7 @@ $ git push
 # 4. Synch your current local 'main' branch with your current local 'feature' branch
 #---------------------------------------------------------------
 $ git checkout main
-$ git merge --no-ff <your_feature_branch>
+$ git merge  <your_feature_branch>
 
 # resolve conflicts if any.
 
