@@ -2,8 +2,9 @@
 
 **TL;DR**
 
-**Please use Github PR function instead of git command line explained below**
-**아래의 설명한 명령행 대신에, 가능하면 Github에서 제공하는 PR을 사용하시기 바랍니다.**
+**Please use [Github PR function](https://github.com/ML-TANGO/TANGO/pulls) instead of git command line explained below**
+
+**아래의 설명한 명령행 대신에, 가능하면 [Github에서 제공하는 PR](https://github.com/ML-TANGO/TANGO/pulls)을 사용하시기 바랍니다.**
 
 ```bash
 #---------------------------------------------------------------
@@ -178,7 +179,7 @@ $ git pull origin main
 $ git checkout etri_feature01)
 
 # 로컬 저장소의 main 로컬 브랜치의 최신 내용을 로컬 저장소의 작업용 로컬 브랜치(e.g., etri_feature01)에 반영
-$ git merge --no-ff main
+$ git merge main
 ```
 merge 과정에서 conflict(코드의 동일한 위치를 2명 이상이 동시에 수정하여, Git에 의한 자동 merge가 불가능한 상황)가 발생하는 경우, 해결해주어야 한다.
 
