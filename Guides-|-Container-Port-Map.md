@@ -23,4 +23,4 @@ As of 02 Feb. 2023, TANGO containers use ports as follows:
 | k8s_deploy | Kubernetes Deploy  | 8901 | 0.0.0.0:8901->8901/tcp,<br>:::8901->8901/tcp | KPST |
 |              | registry | 8903 | 0.0.0.0:8903->8903/tcp,<br>:::8903->8903/tcp | KPST|
 
-# <img src="https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/media/TANGO_Port_Mapping.png" width="800">
+<img src="https://raw.githubusercontent.com/ML-TANGO/TANGO/main/docs/media/TANGO_Port_Mapping.png" width="800">
