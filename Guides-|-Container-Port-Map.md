@@ -16,6 +16,7 @@ As of 02 Feb. 2023, TANGO containers use ports as follows:
 | autonn | Backbone NAS | 8087 | 0.0.0.0:8087->8087/tcp,<br>:::8087->8087/tcp| Chung-Ang University |
 | autonn | Neck NAS | 8089 |0.0.0.0:8089->8089/tcp,<br>:::8089->8089/tcp | Korea University, ETRI |
 | autonn | Yolo-v7  | 8090 |0.0.0.0:8090->80890tcp,<br>:::8090->8090/tcp | ETRI (Iksoo Shin)  |
+| autonn | Renet152 (autonn_reset) | 8092 | TBD | 하늘소프트(문원용), ETRI (석진욱)  |
 | code_gen | Code Generator | 8888 |0.0.0.0:8888->8888/tcp,:::8888->8888/tcp| ETRI |
 | cloud_deploy | Image (for taget deployment) Builder | 7007 (API) <br> 8080 (GUI) | 0.0.0.0:7007->7007/tcp<br>:::7007->7007/tcp<br>0.0.0.0:8080->8080/tcp<br>:::8080->8080/tcp | Lablup Inc.|
 |              | cloud_deploy | 8890 | 0.0.0.0:8890->8890/tcp,<br>:::8890->8890/tcp | Lablup Inc.|
