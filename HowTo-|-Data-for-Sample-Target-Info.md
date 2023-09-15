@@ -12,7 +12,7 @@ Hardkernel Odrodid target information source:
 |--------------------|----------|---------|--------|--------|-------------|---------|
 | Odroid-M1 with NPU | OnDevice | RKNN    | Ubuntu | ARM    | opencl      | 8192 MB |
 | Odroid-N2          | OnDevice | ACL     | Ubuntu | ARM    | opencl      | 4096 MB |
-| On Promise Cluster | Cluster  | PyTorch | Ubuntu | Intel  | cuda        | 65536 MB (64GB), 131072 MB (128GB) |
+| On-Premise Cluster | Cluster  | PyTorch | Ubuntu | Intel  | cuda        | 65536 MB (64GB), 131072 MB (128GB) |
 
 ### Sample Target Images
 
