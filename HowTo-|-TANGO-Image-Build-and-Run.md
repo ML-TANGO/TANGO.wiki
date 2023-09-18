@@ -142,34 +142,37 @@ Once previous step completes successfully, following docker container images and
 **Example list of Docker images**
 
 ```bash
-$ $ docker image ls
-REPOSITORY                 TAG       IMAGE ID       CREATED              SIZE
-tango_labelling            latest    08b7e0228997   About a minute ago   11.6GB
-tango_viz2code             latest    0ba930ceb8e0   17 minutes ago       7.6GB
-tango_autonn_nk            latest    ae9abca17942   32 minutes ago       10.9GB
-tango_project_manager      latest    a1f70db5ce71   34 minutes ago       1.15GB
-tango_target_deploy        latest    cc61506c133e   34 minutes ago       952MB
-tango_target_image_build   latest    4e383c2f8344   34 minutes ago       957MB
-postgres                   latest    901a82b310d3   7 days ago           377MB
-mariadb                    10        14f1097913ec   2 weeks ago          384MB
+$ docker image ls | grep tango
+tango-code_gen          latest    34cf7e11edcb   4 minutes ago    16.2GB
+tango-viz2code          latest    7f6a3f83c99d   10 minutes ago   8.92GB
+tango-bms               latest    72fb1b5e3fa0   12 minutes ago   7.27GB
+tango-autonn_yoloe      latest    0264b9335389   13 minutes ago   16.6GB
+tango-project_manager   latest    03a04bfb2bcb   20 minutes ago   1.95GB
+tango-kube_deploy       latest    e19d929c98de   20 minutes ago   1.6GB
+tango-cloud_deploy      latest    1ea4c02c1f25   21 minutes ago   1.34GB
+tango-ondevice_deploy   latest    9ecadad31d0f   21 minutes ago   978MB
+tango-labelling         latest    32fa6ce9af2a   4 days ago       11.1GB
+
 ```
-* Note that the name of the docker images generated based on `docker-compose.yml` is prefixed by its folder name (e.g, `'tango_'`)
+* Note that the name of the docker images generated based on `docker-compose.yml` is prefixed by its folder name (e.g, `'tango-'`)
 
 **Example list of Docker containers**
 ```bash
 $ docker ps -a --format "table {{.Image}}\t{{.Names}}\t{{.Status}}\t{{.Command}}\t{{.Ports}}"
-IMAGE                      NAMES                        STATUS          COMMAND                  PORTS
-tango_project_manager      tango-project_manager-1      Up 51 seconds   "sh -c 'chmod 777 ./…"   0.0.0.0:8085->8085/tcp, :::8085->8085/tcp
-tango_labelling            tango-labelling-1            Up 51 seconds   "./start.sh"             0.0.0.0:8086->80/tcp, :::8086->80/tcp, 0.0.0.0:8095->10236/tcp, :::8095->10236/tcp
-tango_viz2code             tango-viz2code-1             Up 51 seconds   "sh -c 'cd ./visuali…"   0.0.0.0:8091->8091/tcp, :::8091->8091/tcp
-postgres:latest            tango-postgresql-1           Up 52 seconds   "docker-entrypoint.s…"   5432/tcp
-tango_target_image_build   tango-target_image_build-1   Up 52 seconds   "sh -c 'python manag…"   0.0.0.0:8088->8088/tcp, :::8088->8088/tcp
-tango_autonn_nk            tango-autonn_nk-1            Created         "sh -c 'python manag…"
-mariadb:10                 mariadb                      Up 51 seconds   "docker-entrypoint.s…"   0.0.0.0:3306->3306/tcp, :::3306->3306/tcp
-tango_target_deploy        tango-target_deploy-1        Up 52 seconds   "sh -c 'python manag…"   0.0.0.0:8089->8089/tcp, :::8089->8089/tcp
-
+IMAGE                   NAMES                     STATUS                                  COMMAND                  PORTS
+tango-project_manager   tango-project_manager-1   Up 2 seconds                            "sh -c 'chmod 777 ./…"   0.0.0.0:8085->8085/tcp, :::8085->8085/tcp
+tango-autonn_yoloe      tango-autonn_yoloe-1      Up 2 seconds                            "/opt/nvidia/nvidia_…"   0.0.0.0:8090->8090/tcp, :::8090->8090/tcp
+tango-labelling         tango-labelling-1         Up 3 seconds                            "./start.sh"             0.0.0.0:8086->80/tcp, :::8086->80/tcp, 0.0.0.0:8095->10236/tcp, :::8095->10236/tcp
+tango-code_gen          tango-code_gen-1          Up 1 second                             "sh -c 'cd /app && p…"   0.0.0.0:8888->8888/tcp, :::8888->8888/tcp
+tango-viz2code          tango-viz2code-1          Exited (1) 2 seconds ago                "sh -c 'cd ./visuali…"
+tango-bms               tango-bms-1               Up 3 seconds                            "sh -c 'python manag…"   0.0.0.0:8081->8081/tcp, :::8081->8081/tcp
+postgres:latest         tango-postgresql-1        Restarting (1) Less than a second ago   "docker-entrypoint.s…"
+tango-ondevice_deploy   tango-ondevice_deploy-1   Up 3 seconds                            "sh -c 'cd /app && p…"   0.0.0.0:8891->8891/tcp, :::8891->8891/tcp
+tango-kube_deploy       tango_k8s                 Exited (1) 2 seconds ago                "bash -c 'cd /app &&…"
+registry                registry                  Up 2 seconds                            "/entrypoint.sh /etc…"   0.0.0.0:8903->5000/tcp, :::8903->5000/tcp
+tango-cloud_deploy      tango-cloud_deploy-1      Up 3 seconds                            "/init"                  0.0.0.0:7007->7007/tcp, :::7007->7007/tcp, 0.0.0.0:8080->8080/tcp, :::8080->8080/tcp, 0.0.0.0:8890->8890/tcp, :::8890->8890/tcp
 ```
-* Note that the name of the docker containers genrated based on `docker-compose.yml` is prefixed by its folder name (e.g, `'tango_'`) and suffixed by the its instance ID (e.g, `'_1'`).
+* Note that the name of the docker containers genrated based on `docker-compose.yml` is prefixed by its folder name (e.g, `'tango-'`) and suffixed by the its instance ID (e.g, `'-1'`).
 
 **TANGO in Web-browser**
 
