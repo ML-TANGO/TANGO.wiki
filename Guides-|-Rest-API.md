@@ -141,7 +141,7 @@ Arguments:
 > possible values for `<container_id>` are as follows:
 > * `'labelling'` : Dataset Labeling Tool Container
 > * `'bms'` : Base Model Select Container
-> * `'vis2code'` : Model Visualizer Container
+> * `'viz2code'` : Model Visualizer Container
 > * `'backbone_nas'` : Backbone NAS Container
 > * `'neck_nas'` : Neck NAS Container
 > * `'code_gen'` : Code Generation Container
