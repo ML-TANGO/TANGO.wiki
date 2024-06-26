@@ -1,11 +1,11 @@
 ## How to build TANGO Docker Image and Run Containers <a name="img_build_container_run"></a>
 
-If you have not installed the docker and docker-compose, please refer to following section.
+If you have not installed the docker, please refer to following section.
 
-### Docker and Docker-compose Installation <a name="docker_install"></a>
+### Docker Installation <a name="docker_install"></a>
 
 The descriptions in this sections are based on follow test environments:
-* Linux Ubuntu 18.04, 20.04, 22.04 LTS
+* Linux Ubuntu 20.04, 22.04 LTS
 
 <details>
     <summary>System Prerequisites</summary>
@@ -66,34 +66,10 @@ $ sudo systemctl restart docker
 
 </details>
 
-<details>
-    <summary>How to install docker-compose</summary>
-
-Refer to following reference for up-to-date information
-* [docker-compose](https://github.com/docker/compose)
-
-Note that `docker compose` and `docker-compose` are different. Ther former is subcommand `compose` of `docker`.
-* [Difference between "docker compose" and "docker-compose"](https://stackoverflow.com/questions/66514436/difference-between-docker-compose-and-docker-compose)
-
-```bash
-sudo curl -L "https://github.com/docker/compose/releases/download/v2.6.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-```
-* you can check the latest version info at https://github.com/docker/compose/releases/
-
-```bash
-sudo chmod +x /usr/local/bin/docker-compose
-```
-
-Check the installed `docker-compose` version.
-```bash
-docker-compose --version
-```
-</details>
-
 
 ### TANGO repository clone <a name="repo_clone"></a>
 
-Once you have installed docker and docker-compose in your local host system, you can clone the GitHub TANGO repository into local host
+Once you have installed docker in your local host system, you can clone the GitHub TANGO repository into local host
 
 If you have registered your public key with your github ID, you can use following command
 ```bash
@@ -111,23 +87,23 @@ After cloning TANGO repository into your local host, change working directory in
 cd TANGO
 ```
 
-Build docker images and run the containers with `docker-compose` command.
+Build docker images and run the containers with `docker compose` command.
 
 ```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
 > Note 
-> * run above command at directory where `docker-compose.yml` file is located.
-> * `docker-compose up -d --build` requires a lot of times and sometimes it seems do nothing but it does something. **Be patient!!**
+> * run above command at directory where `compose.yml` or `docker-compose.yml` file is located.
+> * `docker compose up -d --build` requires a lot of times and sometimes it seems do nothing but it does something. **Be patient!!**
 
-If you're in low bandwidth Internet environment or using problematic DNS server, from time to time `docker-compose up -d --build` command would be interrupted by following errors(`Temporary failure in name resolution`):
+If you're in low bandwidth Internet environment or using problematic DNS server, from time to time `docker compose up -d --build` command would be interrupted by following errors(`Temporary failure in name resolution`):
 ```
 failed to solve: rpc error: code = Unknown desc = failed to solve with frontend dockerfile.v0: 
 failed to create LLB definition: 
 failed to do request: Head "https://registry-1.docker.io/al tcp: lookup registry-1.docker.io: 
 Temporary failure in name resolution
 ```
-If this is your case, you should repeatedly run  `docker-compose up -d --build`  before to get the following message(**FINISHED**):
+If this is your case, you should repeatedly run  `docker compose up -d --build`  before to get the following message(**FINISHED**):
 ```
 [+] Building 1430.5s (114/114) FINISHED
 ...
@@ -154,7 +130,7 @@ tango-ondevice_deploy   latest    9ecadad31d0f   21 minutes ago   978MB
 tango-labelling         latest    32fa6ce9af2a   4 days ago       11.1GB
 
 ```
-* Note that the name of the docker images generated based on `docker-compose.yml` is prefixed by its folder name (e.g, `'tango-'`)
+* Note that the name of the docker images generated based on `compose.yml` or `docker-compose.yml` is prefixed by its folder name (e.g, `'tango-'`)
 
 **Example list of Docker containers**
 ```bash
@@ -172,7 +148,7 @@ tango-kube_deploy       tango_k8s                 Exited (1) 2 seconds ago      
 registry                registry                  Up 2 seconds                            "/entrypoint.sh /etc…"   0.0.0.0:8903->5000/tcp, :::8903->5000/tcp
 tango-cloud_deploy      tango-cloud_deploy-1      Up 3 seconds                            "/init"                  0.0.0.0:7007->7007/tcp, :::7007->7007/tcp, 0.0.0.0:8080->8080/tcp, :::8080->8080/tcp, 0.0.0.0:8890->8890/tcp, :::8890->8890/tcp
 ```
-* Note that the name of the docker containers genrated based on `docker-compose.yml` is prefixed by its folder name (e.g, `'tango-'`) and suffixed by the its instance ID (e.g, `'-1'`).
+* Note that the name of the docker containers genrated based on `compose.yml` or `docker-compose.yml` is prefixed by its folder name (e.g, `'tango-'`) and suffixed by the its instance ID (e.g, `'-1'`).
 
 **TANGO in Web-browser**
 
@@ -196,10 +172,10 @@ Once you can find the login page in the web browser, register new account and pa
 When you want remove all the images and containers previously built and run, you can use following commands;
 ```bash
 # tear down all containers and remove all docker images created and volumes.
-$ docker-compose down --rmi all --volumes
+$ docker compose down --rmi all --volumes
 
 #or tear down all containers and remove all docker images created except for volumes.
-$ docker-compose down --rmi all 
+$ docker compose down --rmi all 
 
 # remove all images in the local docker host for preventing cached image layers side effect
 # when you are to build from the zero base.
@@ -212,7 +188,7 @@ $ sudo rm -rf ./labelling/dataset/
 ```
 
 > **Note**  
-> * Run above command at project root directory (e.g `'TANGO'`) where `docker-compose.yml` file is.
+> * Run above command at project root directory (e.g `'TANGO'`) where `compose.yml` or `docker-compose.yml` file exists.
 > * After running of above commands, your account on project manager as well as datasets prepared with `labelling` tool are removed, due to  `--volumes` option.
 > * Hence, you recreate account for project manager and dataset from the scratch.
 
