@@ -2,7 +2,7 @@
 
 As containers in TANGO share the IP address of Docker Host system, we use port numbers to identify the individual containers. A specific container in TANGO can be access with the port number for that container.
 
-As of 05 May 2025, TANGO containers use ports as follows:
+As of 21 Aug 2024, TANGO containers use ports as follows:
 
 |Container Name | Role | Docker Host Port | Detailed Port Map | Maintainer |
 |---------------|------|------------------|-------------------|------------|
@@ -26,4 +26,4 @@ As of 05 May 2025, TANGO containers use ports as follows:
 |              | registry | 8903 | 0.0.0.0:8903->5000/tcp,<br>:::8903->5000/tcp | KPST|
 
 **Note**
-> Unified AutoNN (source in the `autonn/autonn`) uses port number 8100 and combines functionality of BMS, Viz AutoNN(YoloV9/ResNet, NAS and HPO).
+> Unified AutoNN (source in the `autonn/autonn`) uses port number 8100 and combines functionality of BMS, Viz, and AutoNN(YoloV9/ResNet, NAS and HPO).
